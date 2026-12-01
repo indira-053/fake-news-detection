@@ -1,0 +1,35 @@
+---
+config:
+  theme: base
+  fontFamily: 'Arial, sans-serif'
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: 17px
+    lineColor: '#52645c'
+    edgeLabelBackground: '#f8faf8'
+    textColor: '#18382c'
+  htmlLabels: false
+  flowchart:
+    htmlLabels: false
+    curve: linear
+    nodeSpacing: 32
+    rankSpacing: 28
+---
+flowchart TB
+    accTitle: Article screening and published fact-check lookup
+    accDescr: Text, public URLs and digital PDFs feed the article preview. The classifier screens its wording. Separately, a reader can select a sentence or type a claim, then look for related wording in the local AVeriTeC archive.
+    article("Paste text, enter a URL or upload a PDF")
+    preview["Preview the article text"]
+    model["Apply the saved classifier<br/>Check length, vocabulary and score"]
+    label("Likely real, likely fake<br/>or uncertain")
+    typed("Select an article sentence<br/>or type a claim")
+    query["Find related claim wording<br/>in the AVeriTeC archive"]
+    reviews("Published fact-check links<br/>or no matching review")
+    article --> preview --> model --> label
+    typed --> query --> reviews
+    classDef input fill:#eff2ee,stroke:#9aa8a0,color:#263a2e,stroke-width:1.3px
+    classDef process fill:#ffffff,stroke:#75897d,color:#21372b,stroke-width:1.4px
+    classDef output fill:#d7eee4,stroke:#27634e,color:#133f30,stroke-width:2px
+    class article,typed input
+    class preview,model,query process
+    class label,reviews output

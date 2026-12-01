@@ -1,0 +1,37 @@
+---
+config:
+  theme: base
+  fontFamily: 'Arial, sans-serif'
+  themeVariables:
+    fontFamily: 'Arial, sans-serif'
+    fontSize: 17px
+    lineColor: '#52645c'
+    edgeLabelBackground: '#f8faf8'
+    textColor: '#18382c'
+  htmlLabels: false
+  flowchart:
+    padding: 11
+    htmlLabels: false
+    curve: linear
+    nodeSpacing: 24
+    rankSpacing: 25
+---
+flowchart LR
+    accTitle: How NewsCheck trains and evaluates its classifier
+    accDescr: Cleaned ISOT articles are grouped by headline and split before fitting. Training articles fit the model, validation articles set the threshold, and held-out articles and a separate publisher collection measure the fixed model.
+    data("Clean and split<br/>labelled ISOT articles<br/>by headline group")
+    fit["Training set<br/>Fit TF-IDF and<br/>logistic regression"]
+    validate["Validation set<br/>Set a cutoff on<br/>model scores"]
+    saved("Saved model<br/>and threshold")
+    check["Measure accuracy<br/>and abstentions"]
+    test["Held-out ISOT and<br/>BuzzFeed–Webis"]
+    data --> fit --> saved
+    data --> validate --> saved
+    saved --> check
+    test --> check
+    classDef input fill:#eff2ee,stroke:#9aa8a0,color:#263a2e,stroke-width:1.3px
+    classDef process fill:#ffffff,stroke:#75897d,color:#21372b,stroke-width:1.4px
+    classDef output fill:#d7eee4,stroke:#27634e,color:#133f30,stroke-width:2px
+    class data,test input
+    class fit,validate,check process
+    class saved output

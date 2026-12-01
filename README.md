@@ -26,9 +26,43 @@ Training and fact-check search run locally on a CPU. After setup, pasted text, P
 
 URLs must expose readable public article text. A subscription prompt, bot block, login or JavaScript-only page can prevent extraction. Paste the text in that case. PDFs must contain selectable text and fit the 10 MB and 50-page limits. A scanned image needs transcription first.
 
+## Dashboard screenshots
+
+### Screen an article
+
+For this Bengaluru traffic summary, the model returned **Uncertain** because its wording score fell below the threshold chosen during validation. The roadworks claim still needs independent evidence.
+
+![NewsCheck showing the pasted Bengaluru summary, its Uncertain result and the reason for that result](docs/screenshots/screen-article.png)
+
+### Find a published fact-check
+
+Searching for *Sean Connery Steve Jobs Apple commercial* finds a related claim about a letter. The **Refuted** rating applies to the archived claim shown on the card. The button opens the publisher’s review.
+
+![Published fact-checks tab showing the matching claim, its Refuted annotation and a link to the published review](docs/screenshots/published-fact-check.png)
+
+### Inspect model performance
+
+On 1,206 articles from BuzzFeed–Webis, the classifier’s binary predictions matched the reference ratings **21.4%** of the time. Always choosing the more common label would have scored **93.9%** on the same collection.
+
+![Independent evaluation showing 1,206 articles, 21.4% accuracy, 0.207 macro F1 and the majority-label baseline](docs/screenshots/model-evaluation.png)
+
 ## Architecture
 
 Training runs once offline. At demo time, the dashboard uses the saved model for each article. Fetching an article URL or opening a published source needs internet access.
+
+### Offline training and evaluation
+
+![Training articles fit the text classifier, validation articles set its threshold and separate test articles measure its performance](docs/diagrams/offline-training.svg)
+
+[View the training diagram’s Mermaid source](docs/diagrams/offline-training.mmd)
+
+### Screening an article and looking up a claim
+
+![Pasted text, URLs and PDFs feed the saved classifier. A selected sentence or a typed claim can also be searched in the local fact-check archive](docs/diagrams/dashboard-flow.svg)
+
+[View the dashboard diagram’s Mermaid source](docs/diagrams/dashboard-flow.mmd)
+
+### Stages and outputs
 
 | Stage | What happens | Output |
 | --- | --- | --- |
