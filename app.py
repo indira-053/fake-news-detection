@@ -366,26 +366,23 @@ def evaluation():
 
 
 def architecture():
-    heading("How it works", "The dashboard runs a trained text classifier locally. An article URL "
-            "requires network access to retrieve its text.")
-    subheading("Training")
-    st.write("Training starts with English news articles labelled fake or real. "
-             "TF-IDF assigns a numerical weight to words and phrases based on how often they occur "
-             "in an article and across the training collection. Logistic regression learns which "
-             "weights are associated with each label. The vocabulary and classifier are saved together.")
-    subheading("Screening a submission")
-    st.write("Pasted text, readable PDFs and public article URLs enter the same prediction path. "
-             "The saved vocabulary converts the article into the features used during training. "
-             "The classifier can score new articles even when their exact text has never appeared in the dataset.")
-    subheading("Interpreting a result")
-    st.write("Likely real and likely fake describe resemblance to articles with those labels. "
-             "Short text, too few recognised words, or a weak model score can lead to an uncertain result. "
-             "The model can also be confidently wrong when topics, publishers or writing styles change. "
-             "Checking what happened requires evidence about the specific claim.")
-    subheading("Finding published fact-checks")
-    st.write("A separate search compares one claim with previously reviewed wording in AVeriTeC. "
-             "You can read the linked fact-check and compare dates, people and events. "
-             "The displayed annotation belongs to the archived claim.")
+    heading("How it works",
+            "Training runs once offline. At demo time, the dashboard uses the saved model for each article. "
+            "Fetching an article URL or opening a published source needs internet access.")
+    st.markdown(
+        """
+| Stage | What happens | Output |
+| --- | --- | --- |
+| Train offline | Clean labelled ISOT articles and keep matching headlines in the same split. Fit TF-IDF on the training articles to weight words and phrases, then train logistic regression on those weights. | Fitted vocabulary and classifier |
+| Validate and save | Use a separate validation split to choose the minimum model score for issuing a label. | Saved model and uncertainty threshold |
+| Test performance | Evaluate the saved model on held-out ISOT articles and a separate collection from other publishers. | Accuracy, errors by class and the share marked uncertain |
+| Read an article | Paste text, enter a public article URL or upload a PDF with selectable text. Preview and edit the article body. | Article text ready to screen |
+| Screen the article | Apply the saved vocabulary and classifier. Check text length, vocabulary coverage and model score. | Likely real or likely fake with influential terms, or uncertain with a reason |
+| Look up a claim separately | Select or type one claim to search previously reviewed wording in the local AVeriTeC archive. | Original reviewed claim, its annotation and a fact-check link, or no matching review |
+"""
+    )
+    st.caption("The screening label describes patterns in the article’s wording. A published fact-check "
+               "provides evidence for the specific claim its author examined.")
 
 
 st.markdown(
