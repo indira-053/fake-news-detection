@@ -1,0 +1,78 @@
+{
+  "evaluated": 500,
+  "class_counts": {
+    "fake": 250,
+    "real": 250
+  },
+  "accuracy": 0.546,
+  "majority_class_accuracy": 0.5,
+  "macro_f1": 0.45209050402846235,
+  "confusion_labels": [
+    "fake",
+    "real"
+  ],
+  "confusion_matrix": [
+    [
+      240,
+      10
+    ],
+    [
+      217,
+      33
+    ]
+  ],
+  "per_class": {
+    "fake": {
+      "precision": 0.5251641137855579,
+      "recall": 0.96,
+      "f1": 0.6789250353606789,
+      "support": 250
+    },
+    "real": {
+      "precision": 0.7674418604651163,
+      "recall": 0.132,
+      "f1": 0.22525597269624573,
+      "support": 250
+    }
+  },
+  "decided": 377,
+  "uncertain": 123,
+  "coverage": 0.754,
+  "decided_class_counts": {
+    "fake": 207,
+    "real": 170
+  },
+  "decided_confusion_matrix": [
+    [
+      206,
+      1
+    ],
+    [
+      163,
+      7
+    ]
+  ],
+  "decided_accuracy": 0.5649867374005305,
+  "examples": [
+    {
+      "id": "070fake",
+      "publisher": "celebrityDataset",
+      "rating": "mostly false",
+      "title": "Ellen's $40M Haunted Mansion",
+      "url": "",
+      "model_label": "Likely real"
+    },
+    {
+      "id": "001legit",
+      "publisher": "celebrityDataset",
+      "rating": "mostly true",
+      "title": "Jennifer Aniston dashes 'Friends' reunion hopes",
+      "url": "",
+      "model_label": "Likely fake"
+    }
+  ],
+  "dataset": "Celebrity",
+  "model_sha256": "73111dfe25937b4e236e894447e90871538eb5f65c4d0f26f7b79a6fcd8d63bf",
+  "exclusions": {},
+  "total": 500
+}

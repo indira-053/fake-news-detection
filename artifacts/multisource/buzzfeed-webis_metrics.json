@@ -1,0 +1,77 @@
+{
+  "evaluated": 1206,
+  "class_counts": {
+    "real": 1132,
+    "fake": 74
+  },
+  "accuracy": 0.28938640132669985,
+  "majority_class_accuracy": 0.9386401326699834,
+  "macro_f1": 0.2686652604287917,
+  "confusion_labels": [
+    "fake",
+    "real"
+  ],
+  "confusion_matrix": [
+    [
+      73,
+      1
+    ],
+    [
+      856,
+      276
+    ]
+  ],
+  "per_class": {
+    "fake": {
+      "precision": 0.07857911733046287,
+      "recall": 0.9864864864864865,
+      "f1": 0.14556331006979062,
+      "support": 74
+    },
+    "real": {
+      "precision": 0.9963898916967509,
+      "recall": 0.24381625441696114,
+      "f1": 0.39176721078779275,
+      "support": 1132
+    }
+  },
+  "decided": 799,
+  "uncertain": 407,
+  "coverage": 0.6625207296849088,
+  "decided_class_counts": {
+    "fake": 67,
+    "real": 732
+  },
+  "decided_confusion_matrix": [
+    [
+      67,
+      0
+    ],
+    [
+      617,
+      115
+    ]
+  ],
+  "decided_accuracy": 0.22778473091364204,
+  "examples": [
+    {
+      "id": "0002",
+      "publisher": "abc",
+      "rating": "mostly true",
+      "title": "Donald Trump Repeats Calls for Police Profiling After NYC Area Explosions",
+      "url": "http://abcnews.go.com/Politics/donald-trump-repeats-calls-police-profiling-nyc-explosion/story?id=42191664&cid=abcnp_fb",
+      "model_label": "Likely fake"
+    }
+  ],
+  "dataset": "BuzzFeed-Webis",
+  "model_sha256": "73111dfe25937b4e236e894447e90871538eb5f65c4d0f26f7b79a6fcd8d63bf",
+  "exclusions": {
+    "nonbinary_rating": 276,
+    "empty_body": 20,
+    "same_isot_title_8plus_words": 55,
+    "same_isot_body": 29,
+    "duplicate_external_body": 32,
+    "conflicting_duplicate_labels": 9
+  },
+  "total": 1627
+}

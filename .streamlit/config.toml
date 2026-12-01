@@ -1,0 +1,11 @@
+[server]
+maxUploadSize = 10
+fileWatcherType = "poll"
+
+[theme]
+base = "light"
+primaryColor = "#276653"
+backgroundColor = "#FAF9F5"
+secondaryBackgroundColor = "#F1F2EB"
+textColor = "#202D27"
+font = "sans serif"

@@ -1,0 +1,89 @@
+{
+  "dataset": "BuzzFeed–Webis Fake News Corpus 2016",
+  "source_url": "https://zenodo.org/records/1239675",
+  "citation": "Potthast, Kiesel, Reinartz, Bevendorff & Stein (ACL 2018). https://aclanthology.org/P18-1022/",
+  "label_note": "BuzzFeed journalists' mostly false and mostly true ratings map to fake and real. Mixed and nonfactual items are excluded.",
+  "scope": "Different collection, nine political news publishers in September 2016. This tests source transfer within the same broad era.",
+  "archive_md5": "5899194f95016cc90aae5e6d0e7e5042",
+  "model_sha256": "2f5e5ea6ad95508941d554a6b6cd34a7f8003ee50a319f61b948206f87ee5c96",
+  "archive_articles": 1627,
+  "original_rating_counts": {
+    "mostly true": 1264,
+    "no factual content": 64,
+    "mixture of true and false": 212,
+    "mostly false": 87
+  },
+  "exclusions": {
+    "nonbinary_rating": 276,
+    "empty_body": 20,
+    "same_isot_title_8plus_words": 55,
+    "same_isot_body": 29,
+    "duplicate_external_body": 32,
+    "conflicting_duplicate_labels": 9
+  },
+  "overlap_method": "Compare normalized article bodies and titles of at least eight words against both original ISOT CSVs. Exact fingerprints cannot exclude all near-duplicates.",
+  "evaluated": 1206,
+  "class_counts": {
+    "real": 1132,
+    "fake": 74
+  },
+  "accuracy": 0.21393034825870647,
+  "majority_class_accuracy": 0.9386401326699834,
+  "macro_f1": 0.20733587735451378,
+  "confusion_labels": [
+    "fake",
+    "real"
+  ],
+  "confusion_matrix": [
+    [
+      74,
+      0
+    ],
+    [
+      948,
+      184
+    ]
+  ],
+  "per_class": {
+    "fake": {
+      "precision": 0.07240704500978473,
+      "recall": 1.0,
+      "f1": 0.13503649635036497,
+      "support": 74
+    },
+    "real": {
+      "precision": 1.0,
+      "recall": 0.1625441696113074,
+      "f1": 0.2796352583586626,
+      "support": 1132
+    }
+  },
+  "decided": 941,
+  "uncertain": 265,
+  "coverage": 0.7802653399668324,
+  "decided_class_counts": {
+    "fake": 73,
+    "real": 868
+  },
+  "decided_confusion_matrix": [
+    [
+      73,
+      0
+    ],
+    [
+      790,
+      78
+    ]
+  ],
+  "decided_accuracy": 0.16046758767268862,
+  "examples": [
+    {
+      "id": "0000",
+      "publisher": "abc",
+      "rating": "mostly true",
+      "title": "The Impact of Debates? It's Debatable",
+      "url": "http://abcnews.go.com/Politics/impact-debates-debatable/story?id=42176433&cid=abcnp_fb",
+      "model_label": "Likely fake"
+    }
+  ]
+}

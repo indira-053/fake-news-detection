@@ -1,0 +1,109 @@
+{
+  "dataset": "ISOT Fake News Dataset (supplied True.csv and Fake.csv)",
+  "input_sha256": {
+    "Fake.csv": "bebf8bcfe95678bf2c732bf413a2ce5f621af0102c82bf08083b2e5d3c693d0c",
+    "True.csv": "ba0844414a65dc6ae7402b8eee5306da24b6b56488d6767135af466c7dcb2775"
+  },
+  "model": "TF-IDF (word unigrams/bigrams) + logistic regression",
+  "sklearn_version": "1.7.2",
+  "seed": 42,
+  "preparation": {
+    "raw": 44898,
+    "duplicate": 5747,
+    "short_or_empty": 1164,
+    "conflicting_keys_removed": 0,
+    "retained": 37987
+  },
+  "split_method": "Deduplicated cleaned bodies; stratified split grouped by normalized title. Same corpus and publishers across splits.",
+  "split_sizes": {
+    "train": 24318,
+    "validation": 6075,
+    "test": 7594
+  },
+  "split_class_counts": {
+    "train": {
+      "fake": 10886,
+      "real": 13432
+    },
+    "validation": {
+      "fake": 2789,
+      "real": 3286
+    },
+    "test": {
+      "fake": 3390,
+      "real": 4204
+    }
+  },
+  "class_order": [
+    "fake",
+    "real"
+  ],
+  "confidence_threshold": 0.7,
+  "target_validation_precision": 0.97,
+  "validation": {
+    "sample_count": 6075,
+    "accuracy": 0.985679012345679,
+    "macro_f1": 0.9855691749221325,
+    "confusion_matrix": [
+      [
+        2729,
+        60
+      ],
+      [
+        27,
+        3259
+      ]
+    ],
+    "class_metrics": {
+      "fake": {
+        "precision": 0.9902031930333817,
+        "recall": 0.9784869128719972,
+        "f1-score": 0.9843101893597835,
+        "support": 2789.0
+      },
+      "real": {
+        "precision": 0.9819222657426936,
+        "recall": 0.9917833231892879,
+        "f1-score": 0.9868281604844814,
+        "support": 3286.0
+      }
+    },
+    "coverage": 0.9660905349794239,
+    "decided_count": 5869,
+    "uncertain_count": 206,
+    "decided_accuracy": 0.9947180098824331
+  },
+  "test": {
+    "sample_count": 7594,
+    "accuracy": 0.9856465630761128,
+    "macro_f1": 0.985470904096428,
+    "confusion_matrix": [
+      [
+        3325,
+        65
+      ],
+      [
+        44,
+        4160
+      ]
+    ],
+    "class_metrics": {
+      "fake": {
+        "precision": 0.9869397447313742,
+        "recall": 0.9808259587020649,
+        "f1-score": 0.9838733540464566,
+        "support": 3390.0
+      },
+      "real": {
+        "precision": 0.9846153846153847,
+        "recall": 0.9895337773549001,
+        "f1-score": 0.9870684541463993,
+        "support": 4204.0
+      }
+    },
+    "coverage": 0.9645772978667368,
+    "decided_count": 7325,
+    "uncertain_count": 269,
+    "decided_accuracy": 0.9946757679180888
+  }
+}

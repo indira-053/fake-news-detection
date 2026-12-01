@@ -1,0 +1,131 @@
+{
+  "model_sha256": "73111dfe25937b4e236e894447e90871538eb5f65c4d0f26f7b79a6fcd8d63bf",
+  "isot_sha256": {
+    "Fake.csv": "bebf8bcfe95678bf2c732bf413a2ce5f621af0102c82bf08083b2e5d3c693d0c",
+    "True.csv": "ba0844414a65dc6ae7402b8eee5306da24b6b56488d6767135af466c7dcb2775"
+  },
+  "michigan_archive_sha256": "649dd52b0378b0f95a68afd4e55cfe8e3c70a6bd9d647e10194ebb69fb562f77",
+  "michigan_reference": "P\u00e9rez-Rosas et al., Automatic Detection of Fake News, COLING 2018",
+  "model": "Shared-vocabulary TF-IDF + domain- and class-balanced logistic regression",
+  "confidence_threshold": 0.65,
+  "regularization_C": 4.0,
+  "vocabulary_size": 3670,
+  "seed": 42,
+  "isot_preparation": {
+    "raw": 44898,
+    "duplicate": 5747,
+    "short_or_empty": 1164,
+    "conflicting_keys_removed": 0,
+    "retained": 37987
+  },
+  "split_sizes": {
+    "isot_train": 24318,
+    "amt_train": 384,
+    "isot_validation": 6075,
+    "amt_validation": 96,
+    "isot_test": 7594
+  },
+  "amt_overlap_pairs_removed": [],
+  "threshold_rule": "Maximize equally weighted mean validation utility, +1 correct, -2 wrong, 0 uncertain. Require at least 25% coverage on each validation corpus.",
+  "validation": {
+    "ISOT": {
+      "sample_count": 6075,
+      "accuracy": 0.9586831275720165,
+      "macro_f1": 0.9582733826336765,
+      "confusion_matrix": [
+        [
+          2611,
+          178
+        ],
+        [
+          73,
+          3213
+        ]
+      ],
+      "class_metrics": {
+        "fake": {
+          "precision": 0.9728017883755589,
+          "recall": 0.9361778415202582,
+          "f1-score": 0.954138498081491,
+          "support": 2789.0
+        },
+        "real": {
+          "precision": 0.9475081097021527,
+          "recall": 0.9777845404747413,
+          "f1-score": 0.9624082671858619,
+          "support": 3286.0
+        }
+      },
+      "coverage": 0.8948148148148148,
+      "decided_count": 5436,
+      "uncertain_count": 639,
+      "decided_accuracy": 0.9836276674025018
+    },
+    "FakeNewsAMT": {
+      "sample_count": 96,
+      "accuracy": 0.71875,
+      "macro_f1": 0.717984985311718,
+      "confusion_matrix": [
+        [
+          32,
+          16
+        ],
+        [
+          11,
+          37
+        ]
+      ],
+      "class_metrics": {
+        "fake": {
+          "precision": 0.7441860465116279,
+          "recall": 0.6666666666666666,
+          "f1-score": 0.7032967032967034,
+          "support": 48.0
+        },
+        "real": {
+          "precision": 0.6981132075471698,
+          "recall": 0.7708333333333334,
+          "f1-score": 0.7326732673267327,
+          "support": 48.0
+        }
+      },
+      "coverage": 0.59375,
+      "decided_count": 57,
+      "uncertain_count": 39,
+      "decided_accuracy": 0.8245614035087719
+    }
+  },
+  "isot_test": {
+    "sample_count": 7594,
+    "accuracy": 0.957334737951014,
+    "macro_f1": 0.9567540136965238,
+    "confusion_matrix": [
+      [
+        3195,
+        195
+      ],
+      [
+        129,
+        4075
+      ]
+    ],
+    "class_metrics": {
+      "fake": {
+        "precision": 0.9611913357400722,
+        "recall": 0.9424778761061947,
+        "f1-score": 0.9517426273458445,
+        "support": 3390.0
+      },
+      "real": {
+        "precision": 0.9543325526932084,
+        "recall": 0.9693149381541389,
+        "f1-score": 0.9617654000472032,
+        "support": 4204.0
+      }
+    },
+    "coverage": 0.886752699499605,
+    "decided_count": 6734,
+    "uncertain_count": 860,
+    "decided_accuracy": 0.9855954855954856
+  }
+}
