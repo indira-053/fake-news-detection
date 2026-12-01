@@ -50,6 +50,8 @@ On 1,206 articles from BuzzFeed–Webis, the classifier’s binary predictions m
 
 Training runs once offline. At demo time, the dashboard uses the saved model for each article. Fetching an article URL or opening a published source needs internet access.
 
+Follow one article from input to prediction, see how the trained model is deployed, and explore what checking breaking news would require in the [architecture guide](ARCHITECTURE.md).
+
 ### Offline training and evaluation
 
 ![Training articles fit the text classifier, validation articles set its threshold and separate test articles measure its performance](docs/diagrams/offline-training.svg)
