@@ -79,6 +79,8 @@ One Streamlit process handles extraction, local inference and retrieval. Each su
 
 ## Reproduce the experiments
 
+See the full table of datasets, source articles and the pretrained model, with each source’s role and original link. [External data sources](docs/data-sources/README.md)
+
 The dashboard includes fitted models, aggregate metrics, attributed archive metadata, source excerpts and original project notes. Raw training and evaluation corpora stay outside Git. The raw inputs are needed only for rebuilding the experiments.
 
 | Task | Inputs and instructions |
