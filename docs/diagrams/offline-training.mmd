@@ -14,24 +14,24 @@ config:
     htmlLabels: false
     curve: linear
     nodeSpacing: 24
-    rankSpacing: 25
+    rankSpacing: 30
 ---
 flowchart LR
-    accTitle: How NewsCheck trains and evaluates its classifier
-    accDescr: Cleaned ISOT articles are grouped by headline and split before fitting. Training articles fit the model, validation articles set the threshold, and held-out articles and a separate publisher collection measure the fixed model.
-    data("Clean and split<br/>labelled ISOT articles<br/>by headline group")
-    fit["Training set<br/>Fit TF-IDF and<br/>logistic regression"]
-    validate["Validation set<br/>Set a cutoff on<br/>model scores"]
-    saved("Saved model<br/>and threshold")
-    check["Measure accuracy<br/>and abstentions"]
-    test["Held-out ISOT and<br/>BuzzFeed–Webis"]
-    data --> fit --> saved
-    data --> validate --> saved
-    saved --> check
-    test --> check
+    accTitle: Offline training for the two NewsCheck models
+    accDescr: Labelled ISOT articles train a wording classifier with a validation cutoff. Separately, annotated SciFact sentences train an evidence ranker evaluated on held-out development abstracts.
+    isot("ISOT<br/>Labelled articles")
+    stylefit["Fit word weights<br/>and article classifier"]
+    cutoff["Set cutoff on<br/>validation articles"]
+    stylecheck("Test article wording<br/>scores across publishers")
+    sci("SciFact<br/>Annotated sentences")
+    remove["Remove training rows<br/>overlapping development"]
+    rank["Learn to rank<br/>passages for a claim"]
+    rankcheck("Measure evidence hits<br/>on development claims")
+    isot --> stylefit --> cutoff --> stylecheck
+    sci --> remove --> rank --> rankcheck
     classDef input fill:#eff2ee,stroke:#9aa8a0,color:#263a2e,stroke-width:1.3px
     classDef process fill:#ffffff,stroke:#75897d,color:#21372b,stroke-width:1.4px
     classDef output fill:#d7eee4,stroke:#27634e,color:#133f30,stroke-width:2px
-    class data,test input
-    class fit,validate,check process
-    class saved output
+    class isot,sci input
+    class stylefit,cutoff,remove,rank process
+    class stylecheck,rankcheck output

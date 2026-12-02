@@ -1,0 +1,321 @@
+{
+  "purpose": "Author-designed local claim lookup diagnostic. Counts measure retrieval.",
+  "sha256": {
+    "data/source_articles.json": "9181211d95231021e2cb96cbf8249296d1a74bad4053fbcb059ee1c09f4f8da1",
+    "artifacts/claim_reviews.json": "ac9eaefc85fd9758dfbd260153d7f0407f6fbdf4a238a89c54d3c19aa0afe6dd",
+    "artifacts/passage_ranker.json": "add486c96790518bcb6733bb762c5644a4d578e9e5390725de37a92cabd20ce8",
+    "scripts/evaluate_claim_lookup.py": "41c9a4be6732d846daa99de3f15b0ad7dc6b3b9bcdfac8840ae8e26ab4ad71c8",
+    "newscheck/evidence.py": "74ceeac9595744cd3e7e2aeb25e32027634162ce83a30a28892a9ab5c7c8aadf",
+    "newscheck/sources.py": "01b8784db8453493e91eb6dbe6b7f6ba9dd246258df53db447d9de7d9eb23e1a",
+    "newscheck/passage_ranker.py": "1c6a8cce96a052ad93a28c471ee20585e9718b8dd64f5174c6ac2cf4c403ff80"
+  },
+  "collection": {
+    "source_documents": 9,
+    "source_notes": 25,
+    "archived_reviews": 3499
+  },
+  "counts": {
+    "paraphrase": {
+      "queries": 9,
+      "with_source_lead": 9,
+      "with_review_lead": 1,
+      "exact_wording": 0,
+      "related_only": 9,
+      "no_leads": 0,
+      "target_article_at_1": 9,
+      "target_article_in_top_3": 9,
+      "target_note_at_1": 9,
+      "target_note_in_top_3": 9
+    },
+    "changed_detail": {
+      "queries": 9,
+      "with_source_lead": 9,
+      "with_review_lead": 1,
+      "exact_wording": 0,
+      "related_only": 9,
+      "no_leads": 0,
+      "target_article_at_1": 9,
+      "target_article_in_top_3": 9,
+      "target_note_at_1": 9,
+      "target_note_in_top_3": 9
+    },
+    "outside_notes": {
+      "queries": 6,
+      "with_source_lead": 3,
+      "with_review_lead": 0,
+      "exact_wording": 0,
+      "related_only": 3,
+      "no_leads": 3
+    },
+    "control": {
+      "queries": 3,
+      "with_source_lead": 1,
+      "with_review_lead": 2,
+      "exact_wording": 2,
+      "related_only": 1,
+      "no_leads": 0
+    }
+  },
+  "cases": {
+    "paraphrase": {
+      "bengaluru-pink-line": {
+        "sources": [
+          "bengaluru-pink-line#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "turin-atp-finals": {
+        "sources": [
+          "turin-atp-finals#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "booker-prize-2026": {
+        "sources": [
+          "booker-prize-2026#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "europa-clipper-earth-flyby": {
+        "sources": [
+          "europa-clipper-earth-flyby#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "wmo-climate-cop31": {
+        "sources": [
+          "wmo-climate-cop31#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "bengaluru-mumbai-sleeper": {
+        "sources": [
+          "bengaluru-mumbai-sleeper#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "mexico-textile-atlas": {
+        "sources": [
+          "mexico-textile-atlas#2"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "python-315-release": {
+        "sources": [
+          "python-315-release#3"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "mysuru-led-planetarium": {
+        "sources": [
+          "mysuru-led-planetarium#1",
+          "wmo-climate-cop31#2"
+        ],
+        "reviews": [
+          "https://web.archive.org/web/20210225054253/https://www.indiatoday.in/fact-check/story/prime-minister-modi-chhattisgarh-bank-accounts-twitter-facebook-viral-post-1463307-2019-02-23"
+        ],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      }
+    },
+    "changed_detail": {
+      "bengaluru-pink-line": {
+        "sources": [
+          "bengaluru-pink-line#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "turin-atp-finals": {
+        "sources": [
+          "turin-atp-finals#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "booker-prize-2026": {
+        "sources": [
+          "booker-prize-2026#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "europa-clipper-earth-flyby": {
+        "sources": [
+          "europa-clipper-earth-flyby#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "wmo-climate-cop31": {
+        "sources": [
+          "wmo-climate-cop31#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "bengaluru-mumbai-sleeper": {
+        "sources": [
+          "bengaluru-mumbai-sleeper#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "mexico-textile-atlas": {
+        "sources": [
+          "mexico-textile-atlas#2"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "python-315-release": {
+        "sources": [
+          "python-315-release#3"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      },
+      "mysuru-led-planetarium": {
+        "sources": [
+          "mysuru-led-planetarium#1",
+          "wmo-climate-cop31#2"
+        ],
+        "reviews": [
+          "https://web.archive.org/web/20191231220955/https://www.altnews.in/rahul-gandhi-did-not-say-women-should-be-raped-as-claimed-by-union-minister-smriti-irani/"
+        ],
+        "exact_note": false,
+        "exact_review": false,
+        "target_article_rank": 1,
+        "target_note_rank": 1
+      }
+    },
+    "outside_notes": {
+      "ballari-road-ban": {
+        "sources": [],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false
+      },
+      "pink-line-cards": {
+        "sources": [
+          "bengaluru-pink-line#2"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false
+      },
+      "tennis-donation": {
+        "sources": [
+          "turin-atp-finals#3"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false
+      },
+      "kochi-ferry": {
+        "sources": [],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false
+      },
+      "python-budget": {
+        "sources": [
+          "python-315-release#1"
+        ],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false
+      },
+      "pune-tyres": {
+        "sources": [],
+        "reviews": [],
+        "exact_note": false,
+        "exact_review": false
+      }
+    },
+    "control": {
+      "copied-source-note": {
+        "sources": [
+          "python-315-release#1"
+        ],
+        "reviews": [],
+        "exact_note": true,
+        "exact_review": false
+      },
+      "copied-archived-claim": {
+        "sources": [],
+        "reviews": [
+          "https://web.archive.org/web/20201130144023/https://checkyourfact.com/2020/11/03/fact-check-sean-connery-letter-steve-jobs-apple-1998/"
+        ],
+        "exact_note": false,
+        "exact_review": true
+      },
+      "altered-archived-claim": {
+        "sources": [],
+        "reviews": [
+          "https://web.archive.org/web/20201130144023/https://checkyourfact.com/2020/11/03/fact-check-sean-connery-letter-steve-jobs-apple-1998/"
+        ],
+        "exact_note": false,
+        "exact_review": false
+      }
+    }
+  }
+}

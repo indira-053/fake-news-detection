@@ -2,13 +2,13 @@ from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
-import re
 
 import streamlit as st
 
 from newscheck.ingest import extract_pdf, extract_url
 from newscheck.model import classify
 from newscheck.evidence import search_reviews
+from newscheck.sources import article_sentences, find_source_notes
 
 
 ROOT = Path(__file__).resolve().parent
@@ -135,7 +135,7 @@ def show_result(result):
     }[label]
     st.markdown(
         f'<section class="result" style="--accent:{accent};--tint:{tint};">'
-        f'<p class="result-status">Text model prediction</p>'
+        f'<p class="result-status">ISOT wording prediction</p>'
         f'<h3>{escape(label)}</h3><p>{escape(result["explanation"])}</p></section>',
         unsafe_allow_html=True,
     )
@@ -155,14 +155,13 @@ def show_transfer_note():
                     f"{percent(external['decided_accuracy'])}. ")
     st.markdown(
         '<aside class="transfer-note"><strong>Limited reliability on other publishers</strong>'
-        f'{escape(details)}Use Published fact-checks to look for evidence about a specific claim.</aside>',
+        f'{escape(details)}The score describes article wording.</aside>',
         unsafe_allow_html=True,
     )
 
 
 def article_screen():
-    heading("Screen an article", "Compare the wording of an English news article with labelled training examples. "
-            "Check individual claims against independent sources before drawing a conclusion.")
+    heading("Screen an article", "Submit an English article, then select a statement to check against dated sources and published reviews.")
     source = st.radio(
         "Article source", ["Paste text", "Article URL", "Upload PDF"],
         horizontal=True, key="article_source",
@@ -182,18 +181,96 @@ def article_screen():
         identity = (source, sha256(text.encode("utf-8")).hexdigest())
         if st.button("Screen article", type="primary", disabled=not text.strip()):
             st.session_state.pop("screening", None)
+            st.session_state["submitted_article"] = identity
             try:
                 with st.spinner("Applying the saved model…"):
                     result = classify(text)
             except (OSError, ValueError, RuntimeError) as exc:
-                st.error(f"Could not run the saved model. {exc}")
+                st.warning(f"The wording model is unavailable. You can still check a statement. {exc}")
             else:
                 st.session_state["screening"] = (identity, result)
-        previous = st.session_state.get("screening")
-        if previous and previous[0] == identity:
-            show_result(previous[1])
-    show_transfer_note()
+        if st.session_state.get("submitted_article") == identity:
+            sentences = article_sentences(text)
+            if sentences:
+                selected = st.selectbox("Statement to check", sentences, key="screened_statement",
+                                        help="Results apply only to the selected statement.")
+                show_claim_evidence(selected)
+            else:
+                st.info("Open Check a claim to enter a single statement in your own words.")
+            previous = st.session_state.get("screening")
+            if previous and previous[0] == identity:
+                with st.expander("Experimental article wording score"):
+                    show_result(previous[1])
+                    show_transfer_note()
     return text
+
+
+def source_link(label, url):
+    st.markdown(
+        f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">'
+        f'{escape(label)} ↗</a>', unsafe_allow_html=True,
+    )
+
+
+def show_claim_evidence(query):
+    warnings = []
+    try:
+        notes = find_source_notes(query)
+    except (OSError, ValueError, RuntimeError):
+        notes = []
+        warnings.append("The primary-source collection is unavailable.")
+    try:
+        reviews = search_reviews(query)
+    except (OSError, ValueError, RuntimeError):
+        reviews = []
+        warnings.append("The published review archive is unavailable.")
+    for warning in warnings:
+        st.warning(warning)
+
+    exact_reviews = [r for r in reviews if r["match"] == "same wording"]
+    if exact_reviews:
+        status = "Published review of this wording"
+        detail = "Check the original claim, context and date before applying the archived assessment."
+    elif any(n["exact"] for n in notes):
+        status = "Matches a dated source note"
+        detail = "The statement matches a project-written summary. Open the original document to read it in context."
+    elif notes or reviews:
+        status = "Related sources found"
+        detail = "This statement is unverified. Compare the people, dates, numbers and meaning with the sources below."
+    elif warnings:
+        status = "Evidence search incomplete"
+        detail = "Try the search again when both collections are available."
+    else:
+        status = "Insufficient evidence"
+        detail = "These local collections returned no close match. This statement remains unresolved."
+    st.markdown(
+        '<section class="result" style="--accent:#4e685c;--tint:#f0f4ed;">'
+        f'<p class="result-status">Claim evidence</p><h3>{status}</h3><p>{detail}</p></section>',
+        unsafe_allow_html=True,
+    )
+    for note in notes:
+        article = note["article"]
+        with st.container(border=True):
+            st.caption(f'Primary source · {article["publisher"]} · {article["published"]}')
+            st.write(f'**{article["title"]}**')
+            st.write(note["passage"])
+            st.caption("Project summary of the linked document")
+            source_link("Read original source", article["url"])
+
+    for review in reviews:
+        with st.container(border=True):
+            st.caption(f'{review["match"].capitalize()} · {review["publisher"]}')
+            st.markdown(f'<p class="reviewed-claim">{escape(review["claim"])}</p>', unsafe_allow_html=True)
+            if review["match"] == "same wording":
+                st.write(f'Archived assessment for this wording: **{review["rating"]}**.')
+            if review.get("date"):
+                st.caption(f'Estimated claim date · {review["date"]}')
+            source_link("Read published fact-check", review["url"])
+            links = review.get("research_links", [])
+            if links:
+                with st.expander("Sources cited for the archived claim"):
+                    for link in links:
+                        source_link(f'{link["question"]} · {link["publisher"]}', link["url"])
 
 
 def copy_sentence():
@@ -202,41 +279,19 @@ def copy_sentence():
 
 
 def published_checks(article_text):
-    heading("Published fact-checks", "Look up one factual claim in the local AVeriTeC archive. "
-            "Compare the wording and context with the published review before applying its findings.")
+    heading("Check a claim", "Search a local collection of dated primary sources and the AVeriTeC archive of published reviews.")
     if article_text:
-        sentences = [line.strip() for line in re.split(r"(?<=[.!?])\s+|\n+", article_text.strip())
-                     if len(line.strip().split()) >= 4 and len(line.strip()) <= 1500]
+        sentences = article_sentences(article_text)
         if sentences:
             st.selectbox("Choose a sentence from the article, or type a claim below",
-                         list(dict.fromkeys(sentences)), index=None, placeholder="Choose a sentence…",
+                         sentences, index=None, placeholder="Choose a sentence…",
                          key="article_sentence", on_change=copy_sentence)
     query = st.text_area("Claim to look up", key="lookup_claim", height=100, max_chars=1500,
                          placeholder="Enter one specific statement you want to check.").strip()
-    if st.button("Find published reviews", type="primary", disabled=not query):
-        st.session_state.pop("review_search", None)
-        with st.spinner("Searching the local archive…"):
-            try:
-                matches = search_reviews(query)
-            except (OSError, ValueError, RuntimeError) as exc:
-                st.error(f"Could not search the archive. {exc}")
-            else:
-                st.session_state["review_search"] = (query, matches)
-    search = st.session_state.get("review_search")
-    if not search or search[0] != query:
-        return
-    if not search[1]:
-        st.info("No matching review was found in this archive. The claim remains unverified.")
-        return
-    for review in search[1]:
-        with st.container(border=True):
-            st.caption(f'{review["match"].capitalize()} · {review["publisher"]}')
-            st.markdown(f'<p class="reviewed-claim">{escape(review["claim"])}</p>',
-                        unsafe_allow_html=True)
-            st.write(f'AVeriTeC labelled this reviewed wording **{review["rating"]}**.')
-            if review.get("date"):
-                st.caption(f'Estimated claim date · {review["date"]}')
-            st.link_button("Read published fact-check ↗", review["url"])
+    if st.button("Find evidence", type="primary", disabled=not query):
+        st.session_state["requested_claim"] = query
+    if query and st.session_state.get("requested_claim") == query:
+        show_claim_evidence(query)
 
 
 def read_report(name):
@@ -268,13 +323,67 @@ def metrics_table(headers, rows):
                 f'<tbody>{body}</tbody></table>', unsafe_allow_html=True)
 
 
+def evidence_evaluation():
+    report = read_report("passage_metrics.json")
+    if not report:
+        st.info("The evidence ranking report is unavailable.")
+        return
+    subheading("Finding an annotated evidence sentence")
+    st.write("For each scientific claim, we ranked all sentences in the abstracts supplied for that claim. "
+             "A hit means a sentence marked as evidence by the dataset appears in the first three suggestions.")
+    eligible = report["dev_with_rationale"]
+    metrics_table(["Ranking method", "Evidence ranked first", "Evidence in first three"],
+                  [[name, f'{report[key]["top1_hits"]} / {eligible}', f'{report[key]["top3_hits"]} / {eligible}']
+                   for name, key in [("TF-IDF similarity", "tfidf_cosine"), ("Trained ranker", "trained_ranker")]])
+    st.caption(f'The SciFact development split includes {report["official_dev"]} claims. '
+               f'{report["dev_without_rationale"]} had no annotated evidence sentence and were excluded. '
+               'The test supplies the relevant documents. Accuracy on recent news and factual verdicts requires a separate test.')
+    diagnostic = read_report("claim_lookup_metrics.json")
+    if diagnostic:
+        with st.expander("How did the dashboard handle news claims?"):
+            groups = diagnostic["counts"]
+            st.write("We wrote queries about nine dated articles, changed details in those queries, "
+                     "and asked about details absent from the notes. Each query ran through both local collections.")
+            metrics_table(["Query type", "Queries", "Exact wording", "Related only", "No leads"], [
+                [label, groups[key]["queries"], groups[key]["exact_wording"], groups[key]["related_only"],
+                 groups[key]["no_leads"]]
+                for label, key in [("Paraphrase", "paraphrase"), ("Changed detail", "changed_detail"),
+                                   ("Outside the notes", "outside_notes"), ("Wording controls", "control")]
+            ])
+            correct = groups["paraphrase"]["target_note_at_1"]
+            st.caption(f'The expected note ranked first for {correct} of {groups["paraphrase"]["queries"]} paraphrases. '
+                       'A lead can also appear when the source covers only the topic. '
+                       'The team wrote these examples with knowledge of the collection. '
+                       'A blind test on new events is still needed.')
+
+
+def extension_evaluation():
+    report = read_report("article_extension_metrics.json")
+    if not report:
+        st.info("The additional training experiment report is unavailable.")
+        return
+    subheading("Does another article collection help?")
+    st.write("We compared the deployed ISOT model with two models trained under matched settings. "
+             "The two-source model used ISOT and Michigan FakeNewsAMT. The third source added coverage of Syrian war reporting from FA-KES.")
+    rows = []
+    for dataset, scores in report["evaluations"].items():
+        rows.append([dataset, scores["total"], percent(scores["baseline"]["accuracy"]),
+                     percent(scores["two_source"]["accuracy"]), percent(scores["three_source"]["accuracy"])])
+    metrics_table(["Collection", "Articles", "ISOT", "Two sources", "Three sources"], rows)
+    st.caption("Forced binary accuracy. Compare the two- and three-source columns to isolate the added dataset. "
+               "Performance varies across publishers and topics. The original classifier remains an optional wording experiment.")
+
+
 def evaluation():
-    heading("Model evaluation", "See how the saved classifier performs on articles from its training source "
-            "and on a separately sourced collection.")
+    heading("Model evaluation", "Inspect the article classifiers and the separate model that ranks evidence passages.")
     test_set = st.radio(
-        "Evaluation set", ["Independent articles", "Held-out training-source articles"],
+        "Evaluation set", ["Independent articles", "Held-out training-source articles", "Added training data", "Evidence ranking"],
         horizontal=True, label_visibility="collapsed", key="evaluation_set",
     )
+    if test_set == "Evidence ranking":
+        return evidence_evaluation()
+    if test_set == "Added training data":
+        return extension_evaluation()
     independent = test_set == "Independent articles"
     report = read_report("external_metrics.json" if independent else "metrics.json")
     if report is None:
@@ -308,10 +417,10 @@ def evaluation():
         majority = max(counts, key=counts.get)
         st.write(f"Always choosing the more common label (“{majority}”) would yield "
                  f"{percent(report['majority_class_accuracy'])} accuracy on this collection.")
-    subheading("What the dashboard would show")
+    subheading("When the wording model issues a label")
     coverage = percent(scores["coverage"])
     decided = scores["decided_accuracy"]
-    sentence = f"The dashboard issued a likely real or likely fake result for {coverage} of these articles."
+    sentence = f"The wording model issued a likely real or likely fake result for {coverage} of these articles."
     if decided is not None:
         sentence += f" Of those results, {percent(decided)} agreed with the dataset label."
     st.write(sentence + " The remaining articles received an uncertain result.")
@@ -367,18 +476,17 @@ def evaluation():
 
 def architecture():
     heading("How it works",
-            "Training runs once offline. At demo time, the dashboard uses the saved model for each article. "
-            "Fetching an article URL or opening a published source needs internet access.")
+            "The dashboard runs locally. Article URLs and links to original documents need internet access.")
     st.markdown(
         """
 | Stage | What happens | Output |
 | --- | --- | --- |
-| Train offline | Clean labelled ISOT articles and keep matching headlines in the same split. Fit TF-IDF on the training articles to weight words and phrases, then train logistic regression on those weights. | Fitted vocabulary and classifier |
-| Validate and save | Use a separate validation split to choose the minimum model score for issuing a label. | Saved model and uncertainty threshold |
-| Test performance | Evaluate the saved model on held-out ISOT articles and a separate collection from other publishers. | Accuracy, errors by class and the share marked uncertain |
-| Read an article | Paste text, enter a public article URL or upload a PDF with selectable text. Preview and edit the article body. | Article text ready to screen |
-| Screen the article | Apply the saved vocabulary and classifier. Check text length, vocabulary coverage and model score. | Likely real or likely fake with influential terms, or uncertain with a reason |
-| Look up a claim separately | Select or type one claim to search previously reviewed wording in the local AVeriTeC archive. | Original reviewed claim, its annotation and a fact-check link, or no matching review |
+| Train the wording baseline | Train TF-IDF and logistic regression on ISOT, and choose a cutoff on a separate validation split. | Saved article model |
+| Test additional training data | Compare models trained with Michigan FakeNewsAMT and FA-KES on the same test articles. | Errors, accuracy and coverage by collection |
+| Train the passage ranker | Use annotated SciFact evidence sentences to learn which lexical features help rank passages. | Saved relevance weights and a development-set comparison |
+| Choose a statement | Paste text, extract a public URL or digital PDF, and select a sentence. A claim can also be entered directly. | One claim with a defined scope |
+| Retrieve evidence | Rank relevant project-written primary-source notes and search reviewed wording in AVeriTeC. | Dated notes, original documents, reviews and their research links |
+| Interpret the result | Distinguish exact wording, related leads and insufficient evidence. Open the original document and compare the details. | A traceable statement-level result and a separate optional article wording score |
 """
     )
     st.caption("The screening label describes patterns in the article’s wording. A published fact-check "
@@ -391,7 +499,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 screen_tab, reviews_tab, evaluation_tab, architecture_tab = st.tabs(
-    ["Screen article", "Published fact-checks", "Evaluation", "How it works"]
+    ["Screen article", "Check a claim", "Evaluation", "How it works"]
 )
 with screen_tab:
     article_text = article_screen()

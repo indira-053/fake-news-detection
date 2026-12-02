@@ -1,0 +1,348 @@
+{
+  "seed": 42,
+  "source_mass": 384,
+  "idf_samples_per_class_per_source": 128,
+  "isot_sha256": {
+    "Fake.csv": "bebf8bcfe95678bf2c732bf413a2ce5f621af0102c82bf08083b2e5d3c693d0c",
+    "True.csv": "ba0844414a65dc6ae7402b8eee5306da24b6b56488d6767135af466c7dcb2775"
+  },
+  "fa_kes_md5": "55d0ec452440a4ed46aac1e330b40e83",
+  "buzzfeed_md5": "5899194f95016cc90aae5e6d0e7e5042",
+  "michigan_sha256": "649dd52b0378b0f95a68afd4e55cfe8e3c70a6bd9d647e10194ebb69fb562f77",
+  "deployed_sha256": "2f5e5ea6ad95508941d554a6b6cd34a7f8003ee50a319f61b948206f87ee5c96",
+  "thresholds": {
+    "baseline": 0.7,
+    "two_source": 0.55,
+    "three_source": 0.62
+  },
+  "split_sizes": {
+    "ISOT": {
+      "train": 24318,
+      "validation": 6075
+    },
+    "Michigan FakeNewsAMT": {
+      "train": 384,
+      "validation": 96
+    },
+    "FA-KES": {
+      "train": 363,
+      "validation": 197
+    }
+  },
+  "fa_kes_sources": {
+    "train": [
+      "alalam",
+      "alaraby",
+      "asharqalawsat",
+      "dailysabah",
+      "manar",
+      "reuters",
+      "sputnik",
+      "tass",
+      "trt"
+    ],
+    "validation": [
+      "ahram",
+      "arabiya",
+      "sana"
+    ],
+    "test": [
+      "etilaf",
+      "jordantimes",
+      "nna"
+    ]
+  },
+  "exclusions": {
+    "fa_kes": {
+      "conflicting_duplicate_labels": 23,
+      "same_isot_title_8plus_words": 3,
+      "duplicate_external_body": 3,
+      "validation_event_or_title_overlap": 20,
+      "training_event_or_title_overlap": 113
+    },
+    "amt_groups": [],
+    "buzzfeed": {
+      "nonbinary_rating": 276,
+      "empty_body": 20,
+      "same_isot_title_8plus_words": 55,
+      "same_isot_body": 29,
+      "duplicate_external_body": 32,
+      "conflicting_duplicate_labels": 9
+    },
+    "celebrity": {}
+  },
+  "evaluations": {
+    "BuzzFeed–Webis": {
+      "total": 1206,
+      "class_counts": {
+        "fake": 74,
+        "real": 1132
+      },
+      "majority_accuracy": 0.9386401326699834,
+      "baseline": {
+        "accuracy": 0.21393034825870647,
+        "macro_f1": 0.20733587735451378,
+        "coverage": 0.7802653399668324,
+        "decided_count": 941,
+        "decided_accuracy": 0.16046758767268862,
+        "confusion_matrix": [
+          [
+            74,
+            0
+          ],
+          [
+            948,
+            184
+          ]
+        ],
+        "false_fake": 948,
+        "decided_false_fake": 790,
+        "decided_fake": 863
+      },
+      "two_source": {
+        "accuracy": 0.263681592039801,
+        "macro_f1": 0.2480283114256825,
+        "coverage": 0.8565505804311775,
+        "decided_count": 1033,
+        "decided_accuracy": 0.2420135527589545,
+        "confusion_matrix": [
+          [
+            72,
+            2
+          ],
+          [
+            886,
+            246
+          ]
+        ],
+        "false_fake": 886,
+        "decided_false_fake": 783,
+        "decided_fake": 854
+      },
+      "three_source": {
+        "accuracy": 0.25456053067993367,
+        "macro_f1": 0.24068978413255576,
+        "coverage": 0.6260364842454395,
+        "decided_count": 755,
+        "decided_accuracy": 0.17880794701986755,
+        "confusion_matrix": [
+          [
+            72,
+            2
+          ],
+          [
+            897,
+            235
+          ]
+        ],
+        "false_fake": 897,
+        "decided_false_fake": 620,
+        "decided_fake": 686
+      }
+    },
+    "Michigan Celebrity": {
+      "total": 500,
+      "class_counts": {
+        "fake": 250,
+        "real": 250
+      },
+      "majority_accuracy": 0.5,
+      "baseline": {
+        "accuracy": 0.514,
+        "macro_f1": 0.36371110913270943,
+        "coverage": 0.95,
+        "decided_count": 475,
+        "decided_accuracy": 0.5157894736842106,
+        "confusion_matrix": [
+          [
+            250,
+            0
+          ],
+          [
+            243,
+            7
+          ]
+        ],
+        "false_fake": 243,
+        "decided_false_fake": 230,
+        "decided_fake": 473
+      },
+      "two_source": {
+        "accuracy": 0.532,
+        "macro_f1": 0.41708682915163714,
+        "coverage": 0.9,
+        "decided_count": 450,
+        "decided_accuracy": 0.5355555555555556,
+        "confusion_matrix": [
+          [
+            244,
+            6
+          ],
+          [
+            228,
+            22
+          ]
+        ],
+        "false_fake": 228,
+        "decided_false_fake": 205,
+        "decided_fake": 436
+      },
+      "three_source": {
+        "accuracy": 0.53,
+        "macro_f1": 0.4158849467336784,
+        "coverage": 0.698,
+        "decided_count": 349,
+        "decided_accuracy": 0.5702005730659025,
+        "confusion_matrix": [
+          [
+            243,
+            7
+          ],
+          [
+            228,
+            22
+          ]
+        ],
+        "false_fake": 228,
+        "decided_false_fake": 150,
+        "decided_fake": 345
+      }
+    },
+    "FA-KES held-out publishers": {
+      "total": 82,
+      "class_counts": {
+        "fake": 42,
+        "real": 40
+      },
+      "majority_accuracy": 0.5121951219512195,
+      "baseline": {
+        "accuracy": 0.47560975609756095,
+        "macro_f1": 0.35879250772867793,
+        "coverage": 0.8170731707317073,
+        "decided_count": 67,
+        "decided_accuracy": 0.4925373134328358,
+        "confusion_matrix": [
+          [
+            2,
+            40
+          ],
+          [
+            3,
+            37
+          ]
+        ],
+        "false_fake": 3,
+        "decided_false_fake": 1,
+        "decided_fake": 2
+      },
+      "two_source": {
+        "accuracy": 0.4878048780487805,
+        "macro_f1": 0.3477272727272727,
+        "coverage": 0.926829268292683,
+        "decided_count": 76,
+        "decided_accuracy": 0.4868421052631579,
+        "confusion_matrix": [
+          [
+            1,
+            41
+          ],
+          [
+            1,
+            39
+          ]
+        ],
+        "false_fake": 1,
+        "decided_false_fake": 0,
+        "decided_fake": 0
+      },
+      "three_source": {
+        "accuracy": 0.5365853658536586,
+        "macro_f1": 0.522671568627451,
+        "coverage": 0.18292682926829268,
+        "decided_count": 15,
+        "decided_accuracy": 0.5333333333333333,
+        "confusion_matrix": [
+          [
+            15,
+            27
+          ],
+          [
+            11,
+            29
+          ]
+        ],
+        "false_fake": 11,
+        "decided_false_fake": 3,
+        "decided_fake": 4
+      }
+    },
+    "ISOT held-out": {
+      "total": 7594,
+      "class_counts": {
+        "fake": 3390,
+        "real": 4204
+      },
+      "majority_accuracy": 0.5535949433763497,
+      "baseline": {
+        "accuracy": 0.9856465630761128,
+        "macro_f1": 0.985470904096428,
+        "coverage": 0.9645772978667368,
+        "decided_count": 7325,
+        "decided_accuracy": 0.9946757679180888,
+        "confusion_matrix": [
+          [
+            3325,
+            65
+          ],
+          [
+            44,
+            4160
+          ]
+        ],
+        "false_fake": 44,
+        "decided_false_fake": 11,
+        "decided_fake": 3221
+      },
+      "two_source": {
+        "accuracy": 0.9537792994469317,
+        "macro_f1": 0.9531134061290019,
+        "coverage": 0.9508822754806426,
+        "decided_count": 7221,
+        "decided_accuracy": 0.9724414900983244,
+        "confusion_matrix": [
+          [
+            3169,
+            221
+          ],
+          [
+            130,
+            4074
+          ]
+        ],
+        "false_fake": 130,
+        "decided_false_fake": 84,
+        "decided_fake": 3123
+      },
+      "three_source": {
+        "accuracy": 0.9548327627074006,
+        "macro_f1": 0.954222224729558,
+        "coverage": 0.8442191203581775,
+        "decided_count": 6411,
+        "decided_accuracy": 0.9906410856340665,
+        "confusion_matrix": [
+          [
+            3187,
+            203
+          ],
+          [
+            140,
+            4064
+          ]
+        ],
+        "false_fake": 140,
+        "decided_false_fake": 27,
+        "decided_fake": 2756
+      }
+    }
+  }
+}

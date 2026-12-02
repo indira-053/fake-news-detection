@@ -33,6 +33,19 @@ def reviewer_url(url):
     return parsed.hostname.removeprefix("www."), url
 
 
+def research_links(row, review_url):
+    links = []
+    seen = set()
+    for item in row.get("questions", []):
+        question = (item.get("question") or "").strip()
+        for answer in item.get("answers", []):
+            domain, url = reviewer_url(answer.get("source_url"))
+            if question and url and url != review_url and (question, url) not in seen:
+                links.append({"question": question, "publisher": domain, "url": url})
+                seen.add((question, url))
+    return links
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -68,6 +81,7 @@ def main():
                     "publisher": publisher,
                     "url": url,
                     "date": row.get("claim_date") or "",
+                    "research_links": research_links(row, url),
                 }
             )
     if not records:
@@ -79,7 +93,7 @@ def main():
         "license": LICENSE,
         "source_revision": VERSION,
         "inputs": input_files,
-        "changes": "Selected claim, benchmark label, fact-check page, and estimated claim date. Derived publisher domain. Dropped incomplete records and duplicate claim, page and label triples.",
+        "changes": "Selected the claim, label, estimated date and review URL. Retained annotated research questions and their cited source URLs. Derived publisher domains. Removed incomplete entries and duplicate claim, page and label triples.",
         "records": records,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)

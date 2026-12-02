@@ -9,3 +9,7 @@ ISOT collected the real-labelled articles from Reuters and the fake-labelled art
 ## Independent evaluation
 
 `scripts/evaluate_external.py` evaluates the trained classifier against a second collection. The data source, label mapping, exclusions and results are recorded in `artifacts/external_metrics.json`. [BuzzFeed-Webis Fake News Corpus 2016](https://zenodo.org/records/1239675)
+
+## Additional collections
+
+Michigan and FA-KES supply additional labelled news articles for the training comparison. SciFact supplies annotated scientific evidence sentences for a separate passage-ranking model. The dashboard can search nine dated primary-source articles and the AVeriTeC archive of published reviews. Each collection has its own attribution, purpose and evaluation. [Article training comparison](ARTICLE_EXPERIMENT.md) · [Passage training](PASSAGE_MODEL.md) · [Dated sources](SOURCE_ARTICLES.md) · [Published reviews](CLAIM_INDEX.md) · [Dashboard lookup check](CLAIM_LOOKUP_EVALUATION.md)

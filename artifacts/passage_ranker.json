@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "features": [
+    "tfidf_cosine",
+    "distinct_claim_terms_covered",
+    "distinct_passage_terms_covered",
+    "idf_claim_terms_covered",
+    "idf_passage_terms_covered",
+    "adjacent_term_dice",
+    "character_trigram_dice",
+    "digit_terms_covered",
+    "capitalized_terms_covered"
+  ],
+  "weights": [
+    -0.5254991334376607,
+    3.910063176205315,
+    -3.0218709084971613,
+    2.7013113664242563,
+    -2.234470199033256,
+    -2.57205928217166,
+    6.0925193529760815,
+    1.1756324363976747,
+    0.2997658971334741
+  ]
+}

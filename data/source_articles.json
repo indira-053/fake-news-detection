@@ -1,0 +1,119 @@
+{
+  "articles": [
+    {
+      "id": "bengaluru-pink-line",
+      "title": "Namma Metro Pink Line Begins Operations: JICA-Supported Elevated Section Inaugurated in Bengaluru",
+      "publisher": "Japan International Cooperation Agency",
+      "published": "2026-11-13",
+      "url": "https://www.jica.go.jp/english/overseas/india/information/press/2026/1587234_70871.html",
+      "topic": "Urban transport",
+      "passages": [
+        "Bengaluru’s first operational Pink Line section covers 7.5 km from Kalena Agrahara to Tavarekere.",
+        "Six stations along Bannerghatta Road serve the elevated part of Bengaluru’s Pink Line inaugurated on 13 November 2026.",
+        "JICA described the full planned Pink Line as a 21.26 km route that includes a 13.76 km underground section extending to Nagawara."
+      ]
+    },
+    {
+      "id": "turin-atp-finals",
+      "title": "Alcaraz dispatches Zverev, wins first Nitto ATP Finals crown",
+      "publisher": "ATP Tour",
+      "published": "2026-11-22",
+      "url": "https://www.nittoatpfinals.com/en/news/alcaraz-zverev-nitto-atp-finals-2026-sunday",
+      "topic": "Tennis",
+      "passages": [
+        "Carlos Alcaraz defeated Alexander Zverev in Turin to win his first ATP Finals singles title.",
+        "Alcaraz won the 2026 Turin final in straight sets, taking the first 6–2 and the second 7–6.",
+        "The 2026 ATP Finals victory brought Carlos Alcaraz to six singles titles that season and 30 in his career."
+      ]
+    },
+    {
+      "id": "booker-prize-2026",
+      "title": "Everything you need to know about The End of Everything by M. John Harrison, winner of the Booker Prize 2026",
+      "publisher": "The Booker Prizes",
+      "published": "2026-11-09",
+      "url": "https://thebookerprizes.com/the-booker-library/features/everything-you-need-to-know-about-the-end-of-everything-booker-prize-2026-winner",
+      "topic": "Literature",
+      "passages": [
+        "The 2026 Booker Prize went to British writer M. John Harrison for his novel The End of Everything.",
+        "The End of Everything was one of six shortlisted books considered for the 2026 Booker Prize.",
+        "Harrison’s novel The End of Everything follows Phillip Tennent and his elderly aunt Marnie on the coast of southern England after a catastrophe."
+      ]
+    },
+    {
+      "id": "europa-clipper-earth-flyby",
+      "title": "NASA’s Europa Clipper Zooming by Earth on Way to Jupiter’s Icy Moon",
+      "publisher": "NASA Jet Propulsion Laboratory",
+      "published": "2026-11-25",
+      "url": "https://www.jpl.nasa.gov/news/nasas-europa-clipper-zooming-by-earth-on-way-to-jupiters-icy-moon/",
+      "topic": "Space exploration",
+      "passages": [
+        "On 25 November 2026 NASA said Europa Clipper was due to fly past Earth on 3 December 2026 for a gravity assist.",
+        "NASA predicted that Europa Clipper would pass about 3,140 to 3,450 km above Earth at its closest approach west of Africa in December 2026.",
+        "Europa Clipper passed about 884 km above Mars in March 2025, using the planet’s gravity to change the spacecraft’s trajectory."
+      ]
+    },
+    {
+      "id": "wmo-climate-cop31",
+      "title": "State of the Climate Update for COP31",
+      "publisher": "World Meteorological Organization",
+      "published": "2026-11-09",
+      "url": "https://public.wmo.int/resources/publication-series/state-of-climate-update-cop/state-of-climate-update-cop31",
+      "topic": "Climate observations",
+      "passages": [
+        "WMO estimated that the global mean surface temperature for January through September 2026 was about 1.47 °C above the 1850–1900 average.",
+        "WMO issued its November 2026 climate update as COP31 opened in Antalya, Türkiye.",
+        "In its COP31 update WMO reported the highest global mean sea level in the satellite record dating back to 1993."
+      ]
+    },
+    {
+      "id": "bengaluru-mumbai-sleeper",
+      "title": "Union Minister for Railways Flags Off Bengaluru-Mumbai Vande Bharat Sleeper Express Train",
+      "publisher": "Ministry of Railways, Government of India",
+      "published": "2026-11-01",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2331297&lang=2&reg=48",
+      "topic": "Rail travel",
+      "passages": [
+        "Indian Railways Minister Ashwini Vaishnaw flagged off the Bengaluru–Mumbai Vande Bharat Sleeper Express on 1 November 2026.",
+        "The Ministry of Railways named the termini of the Bengaluru–Mumbai sleeper service as SMVT Bengaluru and Chhatrapati Shivaji Maharaj Terminus in Mumbai."
+      ]
+    },
+    {
+      "id": "mexico-textile-atlas",
+      "title": "Mexico launches Textile Art Atlas, created by artisans",
+      "publisher": "UNESCO",
+      "published": "2026-11-20",
+      "url": "https://www.unesco.org/en/articles/mexico-launches-textile-art-atlas-created-artisans",
+      "topic": "Cultural heritage",
+      "passages": [
+        "Artisans worked with Mexico’s Ministry of Culture and UNESCO to present the Textile Art Atlas at Los Pinos in Mexico City.",
+        "More than 500 artisans from 205 municipalities across 29 Mexican states took part in the 2025 consultations for the textile atlas.",
+        "By November 2026 the team behind Mexico’s Textile Art Atlas had identified 144 techniques from more than 630 contributions."
+      ]
+    },
+    {
+      "id": "python-315-release",
+      "title": "Python 3.15.0 (final) is here!",
+      "publisher": "Python Insider",
+      "published": "2026-10-09",
+      "url": "https://blog.python.org/2026/10/python-3150-final-is-here/",
+      "topic": "Software",
+      "passages": [
+        "The Python release team announced the final version of Python 3.15.0 on 9 October 2026.",
+        "The Python release team counted 1,012 contributors and 5,643 commits between Python 3.14 and the 3.15.0 release.",
+        "Python 3.15 introduced the built-in frozendict type described in PEP 814."
+      ]
+    },
+    {
+      "id": "mysuru-led-planetarium",
+      "title": "PM inaugurates COSMOS-Mysuru Planetarium, India’s first LED dome planetarium in Mysuru, Karnataka",
+      "publisher": "Prime Minister’s Office, Government of India",
+      "published": "2026-11-13",
+      "url": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-cosmos-mysuru-planetarium-indias-first-led-dome-planetarium-in-mysuru-karnataka/",
+      "topic": "Science education",
+      "passages": [
+        "On 13 November 2026 Narendra Modi inaugurated the COSMOS planetarium in Mysuru, which his office described as India’s first planetarium with an LED dome.",
+        "At the Mysuru planetarium inauguration, Modi recognized the Indian Institute of Astrophysics and the University of Mysore for their roles in building the facility."
+      ]
+    }
+  ]
+}

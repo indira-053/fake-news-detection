@@ -10,26 +10,33 @@ config:
     textColor: '#18382c'
   htmlLabels: false
   flowchart:
+    padding: 11
     htmlLabels: false
     curve: linear
-    nodeSpacing: 32
-    rankSpacing: 28
+    nodeSpacing: 24
+    rankSpacing: 30
 ---
 flowchart TB
-    accTitle: Article screening and published fact-check lookup
-    accDescr: Text, public URLs and digital PDFs feed the article preview. The classifier screens its wording. Separately, a reader can select a sentence or type a claim, then look for related wording in the local AVeriTeC archive.
-    article("Paste text, enter a URL or upload a PDF")
-    preview["Preview the article text"]
-    model["Apply the saved classifier<br/>Check length, vocabulary and score"]
-    label("Likely real, likely fake<br/>or uncertain")
-    typed("Select an article sentence<br/>or type a claim")
-    query["Find related claim wording<br/>in the AVeriTeC archive"]
-    reviews("Published fact-check links<br/>or no matching review")
-    article --> preview --> model --> label
-    typed --> query --> reviews
+    accTitle: NewsCheck article screening and claim evidence lookup
+    accDescr: Users preview an article from text, a public URL or a PDF, then select a sentence or type a claim. The app ranks candidate primary-source notes and can find related published reviews. The article wording classifier provides an optional screening signal.
+    input("Paste text, enter a URL<br/>or upload a PDF")
+    preview["Preview article text"]
+    typed("Type a claim")
+    claim["Check one statement"]
+    local["Rank candidate primary-source<br/>notes with the SciFact model"]
+    archive["Search reviewed wording<br/>in the AVeriTeC archive"]
+    notes("Read dated source notes<br/>and follow the original links")
+    reviews("Compare the archived claim<br/>and its published review")
+    model("Optional article<br/>wording score")
+    input --> preview
+    preview -->|Select a sentence| claim
+    typed --> claim
+    preview -.-> model
+    claim --> local --> notes
+    claim --> archive --> reviews
     classDef input fill:#eff2ee,stroke:#9aa8a0,color:#263a2e,stroke-width:1.3px
     classDef process fill:#ffffff,stroke:#75897d,color:#21372b,stroke-width:1.4px
     classDef output fill:#d7eee4,stroke:#27634e,color:#133f30,stroke-width:2px
-    class article,typed input
-    class preview,model,query process
-    class label,reviews output
+    class input,typed input
+    class preview,claim,local,archive process
+    class model,notes,reviews output

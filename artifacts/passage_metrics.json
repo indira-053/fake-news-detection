@@ -1,0 +1,37 @@
+{
+  "dataset": "SciFact",
+  "source": "https://scifact.s3-us-west-2.amazonaws.com/release/latest/data.tar.gz",
+  "input_sha256": {
+    "claims_train.jsonl": "f4c8fa82d8bd0653a9cc8d61a6ea48c25eacea64e90af5dbf390ebb1b74372f0",
+    "claims_dev.jsonl": "86f0435d08fdb65d1aa41d1472684f57e6e71930626497bdf4d7a9ec1a632217",
+    "corpus.jsonl": "b8d6c89624cb2ed74dee8938effc4f5d8bd2086887880af8110d64be4ceade62"
+  },
+  "unit": "One claim ranked against all sentences of its preselected cited abstracts.",
+  "corpus_documents": 5183,
+  "official_train": 809,
+  "overlap_removed_train": 272,
+  "train_with_rationale": 321,
+  "train_with_positive_and_negative": 321,
+  "positive_negative_pairs": 6479,
+  "official_dev": 300,
+  "dev_with_rationale": 188,
+  "dev_without_rationale": 112,
+  "candidate_sentences": 2155,
+  "gold_sentences": 366,
+  "tfidf_cosine": {
+    "top1_hits": 101,
+    "top3_hits": 154,
+    "top1_rate": 0.5372340425531915,
+    "top3_rate": 0.8191489361702128,
+    "mean_reciprocal_rank": 0.69684688833625
+  },
+  "trained_ranker": {
+    "top1_hits": 102,
+    "top3_hits": 155,
+    "top1_rate": 0.5425531914893617,
+    "top3_rate": 0.824468085106383,
+    "mean_reciprocal_rank": 0.6991244128212211
+  },
+  "top3_trained_only": 14,
+  "top3_baseline_only": 13
+}
