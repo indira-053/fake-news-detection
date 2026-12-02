@@ -1,6 +1,6 @@
 # NewsCheck architecture
 
-NewsCheck runs as one Python process on a CPU. Streamlit accepts English text, a public article URL, a digital PDF or a directly entered claim. For each selected statement it searches local evidence, shows the original links and lets a reviewer record a decision with citations. The saved article classifier is available as an optional wording experiment. [Application entry point](app.py)
+NewsCheck runs as one Python process on a CPU. Streamlit accepts English text, a public article URL, a digital PDF or a directly entered claim. For each selected statement it searches local evidence, shows the original links and lets a reviewer record a decision with citations. After an article is submitted, the classifier displays its prediction above the statement selector. [Application entry point](app.py)
 
 ## Follow a request
 
@@ -13,6 +13,7 @@ NewsCheck runs as one Python process on a CPU. Streamlit accepts English text, a
 | Train the wording baseline | Convert ISOT article bodies to weighted words and word pairs with TF-IDF. Fit logistic regression and choose its score cutoff on a validation set. | Saved article model with a 0.70 cutoff |
 | Test additional training data | Compare matched models trained on ISOT and Michigan FakeNewsAMT, then add FA-KES. Test all three models, including the baseline, on the same held-out articles. | Errors, accuracy and share of predictions issued by collection |
 | Train the passage ranker | Learn which word, phrase, name and number overlaps help rank an annotated SciFact sentence above other candidates. | Saved relevance weights and development-set benchmark |
+| Screen an article | The model scores the full submitted text. | A **Likely real**, **Likely fake** or **Uncertain** wording prediction above the statement selector |
 | Choose a statement | Paste English text, preview an extracted public URL or PDF and select a sentence after submitting. Alternatively, enter one statement directly in **Check a claim**. | One claim to investigate |
 | Retrieve evidence | Look for notes and exact excerpts from dated primary sources, candidate web passages, and previously reviewed wording. | Source text, attribution and links to inspect |
 | Compare one passage | On request, a pretrained MiniLM model reads the selected passage together with the claim. It suggests support or contradiction above its score cutoff and otherwise returns **Inconclusive**. | A reading aid for the selected passage |

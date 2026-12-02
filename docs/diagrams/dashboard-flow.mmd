@@ -18,18 +18,17 @@ config:
 ---
 flowchart TB
     accTitle: NewsCheck claim review
-    accDescr: An article or a typed statement leads to a claim, local source search, optional MiniLM passage comparison and a reviewer decision with saved citations. The article wording score is separate.
+    accDescr: Screening an article shows the model’s whole-article prediction first. Selecting a statement or typing a claim starts a search for dated sources, optionally followed by passage comparison and a reviewer decision.
     article("Paste or extract an article<br/>from a URL or PDF")
     typed("Type a claim")
-    wording("Optional article<br/>wording score")
+    wording("Read the full article’s<br/>wording prediction")
     claim["Choose one statement"]
     search["Find dated passages and<br/>previously reviewed claims"]
     read["Read the cited wording<br/>and open its source"]
     model["Optional MiniLM<br/>passage comparison"]
     review["Reviewer selects an outcome<br/>and explains the evidence"]
     save("Save the decision locally<br/>Export saved reviews as JSON")
-    article --> claim
-    article -.-> wording
+    article --> wording --> claim
     typed --> claim --> search --> read
     read --> review
     search -->|No close match| review

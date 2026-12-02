@@ -21,20 +21,20 @@ After setup, pasted text, selectable-text PDFs, evidence lookup and evaluation w
 
 ## Walkthrough for reviewers
 
-1. **Screen article.** Enter the URL of JICA’s Bengaluru Pink Line report, click **Extract article text**, inspect the preview and click **Screen article**. Choose a **Statement to check** and compare the returned passages against the original. JICA distinguishes the 7.5 km section that opened from the 21.26 km planned line. [JICA report](https://www.jica.go.jp/english/overseas/india/information/press/2026/1587234_70871.html)
+1. **Screen article.** Enter the URL of JICA’s Bengaluru Pink Line report, click **Extract article text**, inspect the preview and click **Screen article**. The first result predicts **Likely real**, **Likely fake** or **Uncertain** from the whole article’s wording. Choose a **Statement to check** below it and compare the returned passages against the original. JICA distinguishes the 7.5 km section that opened from the 21.26 km planned line. [JICA report](https://www.jica.go.jp/english/overseas/india/information/press/2026/1587234_70871.html)
 2. **Check a claim.** Paste the exact archived sentence below, including the punctuation, and click **Find evidence**. The AVeriTeC assessment is **Refuted**. Try changing *refused* to *agreed*. A related review can still be a useful lead, but its rating applies only to the archived wording.
 3. **Record a decision.** Read the source passage and its context. If passage comparison is installed, you can ask for a model suggestion. Choose **Supported**, **Refuted**, **Insufficient evidence** or **Conflicting evidence** yourself. Save your reason and the passages you used. Saved reviews stay in a local SQLite database and can be exported as JSON.
 4. **Evaluation.** Explore how whole-article classification changes across publishers, how often the ranker finds an annotated passage, and how often a suggested judgment agrees with the evidence. **How it works** includes the project comparison. [Verification tests and blind scoring](data/VERIFICATION_EVALUATION.md)
 
 > In a letter to Steve Jobs, Sean Connery refused to appear in an apple commercial.
 
-An exact match with a project-written source note links to the dated original. A related result leaves the submitted statement unverified. **Insufficient evidence** means the local library returned no close match. A reader can expand **Experimental article wording score** to inspect the older whole-article classifier separately.
+An exact match with a project-written source note links to the dated original. A related result leaves the submitted statement unverified. **Insufficient evidence** means the local library returned no close match. Expand **About this prediction** under the article label to inspect the wording classifier’s performance on unfamiliar publishers.
 
 ### Dashboard screenshots
 
-**Screen article.** Inspect dated evidence for the selected statement in a Bengaluru transport article.
+**Screen article.** Read the article prediction, then inspect the dated evidence for a selected statement about Bengaluru transport.
 
-![Article screening with a Bengaluru transport report from JICA](docs/screenshots/screen-article.png)
+![Whole-article prediction above the statement selector and JICA source](docs/screenshots/screen-article.png)
 
 **Check a claim.** An exact wording match displays the archived assessment and links to the source.
 
@@ -61,7 +61,7 @@ NewsCheck connects the dashboard to the running Python models and the evidence l
 | SciFact | Train a small passage ranker on annotated scientific evidence. Evaluate on sentences from the documents supplied for each development claim. | An annotated sentence appears in the first three suggestions for 155 of 188 eligible claims (82.4%), versus 154 (81.9%) for TF-IDF similarity. This score measures retrieval within the supplied scientific abstracts. |
 | AVeriTeC and dated primary sources | Search an offline archive of 3,499 previously reviewed claims and 25 project-written notes from nine dated articles. | Readers can inspect the original reviews, research links and dated source articles. Archived ratings apply to matching wording. A separate pool of nine historical candidate web passages preserves each original URL and collection provenance. |
 
-The external wording results explain why this dashboard starts with evidence. For example, on BuzzFeed–Webis, the baseline issued 941 decisions after applying its uncertainty threshold. Only 151 agreed with the reference ratings (16.0%). A style prediction cannot establish whether a new local event occurred. [Baseline data and attribution](data/README.md) · [Additional article experiment](data/ARTICLE_EXPERIMENT.md) · [Passage benchmark](data/PASSAGE_MODEL.md) · [Source articles](data/SOURCE_ARTICLES.md) · [Claim archive](data/CLAIM_INDEX.md) · [Candidate documents](data/CANDIDATE_DOCUMENTS.md)
+The external results show why the wording prediction needs a separate evidence check. On BuzzFeed–Webis, the baseline issued 941 decisions after applying its uncertainty threshold. Only 151 agreed with the reference ratings (16.0%). A style prediction cannot establish whether a new local event occurred. [Baseline data and attribution](data/README.md) · [Additional article experiment](data/ARTICLE_EXPERIMENT.md) · [Passage benchmark](data/PASSAGE_MODEL.md) · [Source articles](data/SOURCE_ARTICLES.md) · [Claim archive](data/CLAIM_INDEX.md) · [Candidate documents](data/CANDIDATE_DOCUMENTS.md)
 
 In a separate 27-query dashboard check, the expected source note ranked first for all nine paraphrases. Changing a key detail in each query still retrieved the original source and left all nine statements unverified. Of six queries about details absent from the notes, three returned tangential leads and three returned nothing. The team wrote these examples with the collection in view. Reviewers can inspect the counts in **Evaluation → Evidence ranking**. [Queries, results and limitations](data/CLAIM_LOOKUP_EVALUATION.md)
 
@@ -69,7 +69,7 @@ In a separate 27-query dashboard check, the expected source note ranked first fo
 
 One Streamlit process handles extraction, local inference and retrieval. Each submitted statement can lead to a dated source, an archived review, a candidate web passage or an unresolved result. A saved review retains the reviewer’s reasoning, citations and time. The architecture guide maps the UI stages to the Python modules and explains what deployment would require. [Architecture guide](ARCHITECTURE.md)
 
-![From article or claim input to dated passages and published reviews, with an optional article wording score](docs/diagrams/dashboard-flow.svg)
+![From article or claim input to dated passages and published reviews, with the whole-article prediction shown first for article inputs](docs/diagrams/dashboard-flow.svg)
 
 [Dashboard flow in Mermaid](docs/diagrams/dashboard-flow.mmd)
 

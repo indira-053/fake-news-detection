@@ -47,9 +47,6 @@ st.markdown(
         font-size:2.1rem; letter-spacing:-.045em; line-height:1.15; margin:.19rem 0 .35rem; padding:0; }
     .result p { color:var(--ink); line-height:1.5; }
     .result p:last-child { margin-bottom:0; }
-    .transfer-note { background:#f2efe4; border:1px solid #d8d0b7; border-radius:.35rem;
-        padding:.8rem 1rem; line-height:1.48; color:#51462d; font-size:.92rem; }
-    .transfer-note strong { display:block; color:#47391b; margin-bottom:.13rem; }
     .reviewed-claim { border-left:3px solid var(--line); padding:.2rem 0 .2rem .8rem;
         margin:.15rem 0 .7rem; font-family:Georgia,serif; font-size:1.13rem; line-height:1.48; }
     .reading { font-family:"Instrument Serif",Georgia,serif; color:var(--ink);
@@ -137,33 +134,27 @@ def show_result(result):
     }[label]
     st.markdown(
         f'<section class="result" style="--accent:{accent};--tint:{tint};">'
-        f'<p class="result-status">ISOT wording prediction</p>'
+        f'<p class="result-status">Article prediction · based on wording</p>'
         f'<h3>{escape(label)}</h3><p>{escape(result["explanation"])}</p></section>',
         unsafe_allow_html=True,
     )
-    features = result.get("features", [])
-    if features and label != "Uncertain":
-        st.caption("Terms influencing this prediction · " + " · ".join(features))
-
-
-def show_transfer_note():
     external = read_report("external_metrics.json")
-    if not external:
-        return
-    details = (f"On {external['evaluated']:,} independently sourced articles, the model’s binary "
-               f"prediction agreed with the reference label {percent(external['accuracy'])} of the time. ")
-    if external["decided_accuracy"] is not None:
-        details += (f"Among articles receiving a likely real or likely fake result, agreement was "
-                    f"{percent(external['decided_accuracy'])}. ")
-    st.markdown(
-        '<aside class="transfer-note"><strong>Limited reliability on other publishers</strong>'
-        f'{escape(details)}The score describes article wording.</aside>',
-        unsafe_allow_html=True,
-    )
+    if external:
+        st.caption(f'On {external["evaluated"]:,} articles from other publishers, the model’s forced '
+                   f'real/fake predictions matched {percent(external["accuracy"])} of the reference labels.')
+    with st.expander("About this prediction"):
+        st.write("The model compares the wording of the whole article with examples from the ISOT training data. "
+                 "Use the sources below to check a specific statement.")
+        if external and external["decided_accuracy"] is not None:
+            st.write(f'On the same independent test, {percent(external["decided_accuracy"])} of the articles '
+                     'that received a likely real or likely fake result matched the reference label.')
+        features = result.get("features", [])
+        if features and label != "Uncertain":
+            st.caption("Terms influencing this prediction · " + " · ".join(features))
 
 
 def article_screen():
-    heading("Screen an article", "Submit an English article, then select a statement to check against dated sources and published reviews.")
+    heading("Screen an article", "See the model’s prediction for your article, then check a statement against the sources below.")
     source = st.radio(
         "Article source", ["Paste text", "Article URL", "Upload PDF"],
         horizontal=True, key="article_source",
@@ -192,6 +183,9 @@ def article_screen():
             else:
                 st.session_state["screening"] = (identity, result)
         if st.session_state.get("submitted_article") == identity:
+            previous = st.session_state.get("screening")
+            if previous and previous[0] == identity:
+                show_result(previous[1])
             sentences = article_sentences(text)
             if sentences:
                 selected = st.selectbox("Statement to check", sentences, key="screened_statement",
@@ -199,11 +193,6 @@ def article_screen():
                 show_claim_evidence(selected, "article")
             else:
                 st.info("Open Check a claim to enter a single statement in your own words.")
-            previous = st.session_state.get("screening")
-            if previous and previous[0] == identity:
-                with st.expander("Experimental article wording score"):
-                    show_result(previous[1])
-                    show_transfer_note()
     return text
 
 
@@ -391,7 +380,7 @@ def extension_evaluation():
                      percent(scores["two_source"]["accuracy"]), percent(scores["three_source"]["accuracy"])])
     metrics_table(["Collection", "Articles", "ISOT", "Two sources", "Three sources"], rows)
     st.caption("Forced binary accuracy. Compare the two- and three-source columns to isolate the added dataset. "
-               "Performance varies across publishers and topics. The original classifier remains an optional wording experiment.")
+               "Performance varies across publishers and topics. The article screen uses the original ISOT model.")
 
 
 def verification_evaluation():
