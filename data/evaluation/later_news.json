@@ -1,0 +1,36 @@
+{
+  "sources": [
+    {
+      "id": "ecb-october-household-loans",
+      "published": "2026-11-26",
+      "publisher": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/press/stats/md/html/ecb.md2610~4bad1d63b5.en.html",
+      "text": "the annual growth rate of adjusted loans to households stood at 3.1% in October, unchanged from the previous month"
+    },
+    {
+      "id": "icc-sydney-fourth-t20i",
+      "published": "2026-11-30",
+      "publisher": "International Cricket Council",
+      "url": "https://www.icc-cricket.com/news/top-ranking-confirmed-as-england-celebrate-series-triumph",
+      "text": "Fourth T20I: 29 November, Sydney (England won by seven runs)"
+    },
+    {
+      "id": "ofcom-gigabit-coverage",
+      "published": "2026-12-01",
+      "publisher": "Ofcom",
+      "url": "https://www.ofcom.org.uk/phones-and-broadband/coverage-and-speeds/nine-in-10-homes-can-now-get-gigabit-broadband",
+      "text": "Gigabit-capable broadband now reaches nearly 28 million homes nationwide"
+    }
+  ],
+  "claims": [
+    {"id":"loans-level","as_of":"2026-11-26","claim":"The October annual growth rate of adjusted household loans was 3.1%."},
+    {"id":"loans-change","as_of":"2026-11-26","claim":"The October annual growth rate of adjusted household loans was 1.3%."},
+    {"id":"loans-median","as_of":"2026-11-26","claim":"The median size of adjusted household loans rose by half in October."},
+    {"id":"sydney-margin","as_of":"2026-11-30","claim":"England took the fourth Sydney T20I by a margin of seven runs."},
+    {"id":"sydney-result","as_of":"2026-11-30","claim":"Australia took the fourth Sydney T20I by a margin of seven runs."},
+    {"id":"sydney-attendance","as_of":"2026-11-30","claim":"Exactly 34,000 spectators attended the fourth Sydney T20I."},
+    {"id":"ofcom-coverage","as_of":"2026-12-01","claim":"Nearly 28 million UK homes can get gigabit broadband."},
+    {"id":"ofcom-count","as_of":"2026-12-01","claim":"Fewer than 18 million UK homes can get gigabit broadband."},
+    {"id":"ofcom-price","as_of":"2026-12-01","claim":"UK homes paid an average of £18 a month for gigabit broadband."}
+  ]
+}

@@ -1,4 +1,4 @@
-"""Run fixed, author-written queries through the dashboard's two local lookup functions."""
+"""Run fixed, author-written queries through the dashboard's local evidence libraries."""
 
 import argparse
 from collections import defaultdict
@@ -11,6 +11,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from newscheck.evidence import INDEX_PATH, search_reviews
+from newscheck.candidates import CANDIDATE_PATH, candidate_documents, find_candidates
 from newscheck.passage_ranker import MODEL_PATH
 from newscheck.sources import SOURCE_PATH, find_source_notes, source_articles
 
@@ -93,6 +94,7 @@ def measure(query, case, articles):
             for n in notes
         ],
         "reviews": [r["url"] for r in reviews],
+        "candidate_documents": [r["url"] for r in find_candidates(query)],
         "exact_note": any(n["exact"] for n in notes),
         "exact_review": any(r["match"] == "same wording" for r in reviews),
     }
@@ -107,11 +109,12 @@ def measure(query, case, articles):
 
 def tally(rows):
     exact = sum(r["exact_note"] or r["exact_review"] for r in rows)
-    leads = sum(bool(r["sources"] or r["reviews"]) for r in rows)
+    leads = sum(bool(r["sources"] or r["reviews"] or r["candidate_documents"]) for r in rows)
     return {
         "queries": len(rows),
         "with_source_lead": sum(bool(r["sources"]) for r in rows),
         "with_review_lead": sum(bool(r["reviews"]) for r in rows),
+        "with_candidate_lead": sum(bool(r["candidate_documents"]) for r in rows),
         "exact_wording": exact,
         "related_only": leads - exact,
         "no_leads": len(rows) - leads,
@@ -130,13 +133,14 @@ def evaluate():
             ranks = [r[f"target_{target}_rank"] for r in rows]
             counts[group][f"target_{target}_at_1"] = ranks.count(1)
             counts[group][f"target_{target}_in_top_3"] = sum(r is not None for r in ranks)
-    inputs = [SOURCE_PATH, INDEX_PATH, MODEL_PATH, Path(__file__).resolve(),
-              *(ROOT / "newscheck" / f"{name}.py" for name in ("evidence", "sources", "passage_ranker"))]
+    inputs = [SOURCE_PATH, INDEX_PATH, CANDIDATE_PATH, MODEL_PATH, Path(__file__).resolve(),
+              *(ROOT / "newscheck" / f"{name}.py" for name in ("evidence", "sources", "passage_ranker", "candidates"))]
     return {
         "purpose": "Author-designed local claim lookup diagnostic. Counts measure retrieval.",
         "sha256": {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
                    if p.exists() else None for p in inputs},
         "collection": {"source_documents": len(articles),
+                       "candidate_documents": len(candidate_documents()),
                        "source_notes": sum(len(a["passages"]) for a in articles.values()),
                        "archived_reviews": len(json.loads(INDEX_PATH.read_text())["records"])},
         "counts": counts,

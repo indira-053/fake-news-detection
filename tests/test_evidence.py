@@ -1,9 +1,19 @@
 import unittest
 
 from newscheck.evidence import search_reviews
+from unittest.mock import patch
 
 
 class EvidenceLookupTest(unittest.TestCase):
+    def test_disagreement_visible_even_if_one_publisher_rating_is_repeated(self):
+        claim = "The inspection was completed."
+        rows = [{"claim": claim, "url": str(i), "rating": rating}
+                for i, rating in enumerate(["Supported", "Supported", "Refuted"])]
+        with patch("newscheck.evidence.exact_claims", return_value={claim.casefold(): rows}):
+            result = search_reviews(claim, limit=2)
+        self.assertEqual([r["rating"] for r in result], ["Supported", "Refuted"])
+        self.assertTrue(all(r["ratings_disagree"] for r in result))
+
     def test_exact_and_negated_claim(self):
         source = "In a letter to Steve Jobs, Sean Connery refused to appear in an apple commercial."
         exact = search_reviews(source, limit=1)[0]

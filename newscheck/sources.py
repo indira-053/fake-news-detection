@@ -56,7 +56,13 @@ def find_source_notes(claim, limit=3):
         if article["id"] in used:
             continue
         used.add(article["id"])
-        matches.append({"article": article, "passage": passage, "exact": same})
+        excerpt = article.get("excerpt", {})
+        index = excerpt.get("passage_index")
+        quote = ""
+        if isinstance(index, int) and 0 <= index < len(article["passages"]):
+            if article["passages"][index] == passage:
+                quote = excerpt.get("text", "")
+        matches.append({"article": article, "passage": passage, "exact": same, "quote": quote})
         if len(matches) >= limit:
             break
     return matches

@@ -1,0 +1,125 @@
+{
+  "model_revision": "b95119ce93d3e065de6214e38cd4a97b0f2f2c6d",
+  "model_threshold": 0.9,
+  "later_news": {
+    "total": 9,
+    "decisive": 4,
+    "correct_with_citation": 4,
+    "coverage": 0.4444444444444444,
+    "cited_precision": 1.0,
+    "eligible_for_retrieval": 6,
+    "correct_top_source": 6,
+    "insufficient_correct": 3,
+    "events": 3,
+    "pack_sha256": "2046be754fd569278806b1e8bcbf3518770e23be5289ca7fede863f65777a6ee",
+    "pool_sha256": "0b4ba4d6d4a54995f8092acba6fb20891653316e90a4f94567f19a81ada7f71a",
+    "cases": {
+      "loans-level": {
+        "claim": "The October annual growth rate of adjusted household loans was 3.1%.",
+        "as_of": "2026-11-26",
+        "eligible_passages": 26,
+        "verdict": "supported",
+        "citations": [
+          "ecb-october-household-loans"
+        ]
+      },
+      "loans-change": {
+        "claim": "The October annual growth rate of adjusted household loans was 1.3%.",
+        "as_of": "2026-11-26",
+        "eligible_passages": 26,
+        "verdict": "refuted",
+        "citations": [
+          "ecb-october-household-loans"
+        ]
+      },
+      "loans-median": {
+        "claim": "The median size of adjusted household loans rose by half in October.",
+        "as_of": "2026-11-26",
+        "eligible_passages": 26,
+        "verdict": "inconclusive",
+        "citations": [
+          "ecb-october-household-loans"
+        ]
+      },
+      "sydney-margin": {
+        "claim": "England took the fourth Sydney T20I by a margin of seven runs.",
+        "as_of": "2026-11-30",
+        "eligible_passages": 27,
+        "verdict": "supported",
+        "citations": [
+          "icc-sydney-fourth-t20i"
+        ]
+      },
+      "sydney-result": {
+        "claim": "Australia took the fourth Sydney T20I by a margin of seven runs.",
+        "as_of": "2026-11-30",
+        "eligible_passages": 27,
+        "verdict": "refuted",
+        "citations": [
+          "icc-sydney-fourth-t20i"
+        ]
+      },
+      "sydney-attendance": {
+        "claim": "Exactly 34,000 spectators attended the fourth Sydney T20I.",
+        "as_of": "2026-11-30",
+        "eligible_passages": 27,
+        "verdict": "inconclusive",
+        "citations": [
+          "icc-sydney-fourth-t20i"
+        ]
+      },
+      "ofcom-coverage": {
+        "claim": "Nearly 28 million UK homes can get gigabit broadband.",
+        "as_of": "2026-12-01",
+        "eligible_passages": 28,
+        "verdict": "inconclusive",
+        "citations": [
+          "ofcom-gigabit-coverage"
+        ]
+      },
+      "ofcom-count": {
+        "claim": "Fewer than 18 million UK homes can get gigabit broadband.",
+        "as_of": "2026-12-01",
+        "eligible_passages": 28,
+        "verdict": "inconclusive",
+        "citations": [
+          "ofcom-gigabit-coverage"
+        ]
+      },
+      "ofcom-price": {
+        "claim": "UK homes paid an average of £18 a month for gigabit broadband.",
+        "as_of": "2026-12-01",
+        "eligible_passages": 28,
+        "verdict": "inconclusive",
+        "citations": [
+          "ofcom-gigabit-coverage"
+        ]
+      }
+    }
+  },
+  "local_notes": {
+    "paraphrase": {
+      "supported": 6,
+      "refuted": 1,
+      "inconclusive": 1,
+      "mixed": 1
+    },
+    "changed_detail": {
+      "refuted": 6,
+      "inconclusive": 3
+    },
+    "outside_notes": {
+      "inconclusive": 6
+    }
+  },
+  "vitaminc": {
+    "pairs": 200,
+    "eligible_pairs": 4954,
+    "seed": 42,
+    "both_correct": 13,
+    "same_output": 145,
+    "decisive": 107,
+    "correct_decisive": 79,
+    "input_sha256": "7ad1808dbc30c62e0a1427a53022d0dfaff668a1fde3c4b612a2d266edd753ad"
+  }
+}

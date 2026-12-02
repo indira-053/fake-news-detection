@@ -1,0 +1,11 @@
+{
+  "loans-level": {"verdict":"supported","acceptable_sources":["ecb-october-household-loans"]},
+  "loans-change": {"verdict":"refuted","acceptable_sources":["ecb-october-household-loans"]},
+  "loans-median": {"verdict":"insufficient","acceptable_sources":[]},
+  "sydney-margin": {"verdict":"supported","acceptable_sources":["icc-sydney-fourth-t20i"]},
+  "sydney-result": {"verdict":"refuted","acceptable_sources":["icc-sydney-fourth-t20i"]},
+  "sydney-attendance": {"verdict":"insufficient","acceptable_sources":[]},
+  "ofcom-coverage": {"verdict":"supported","acceptable_sources":["ofcom-gigabit-coverage"]},
+  "ofcom-count": {"verdict":"refuted","acceptable_sources":["ofcom-gigabit-coverage"]},
+  "ofcom-price": {"verdict":"insufficient","acceptable_sources":[]}
+}

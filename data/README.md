@@ -13,3 +13,5 @@ ISOT collected the real-labelled articles from Reuters and the fake-labelled art
 ## Additional collections
 
 Michigan and FA-KES supply additional labelled news articles for the training comparison. SciFact supplies annotated scientific evidence sentences for a separate passage-ranking model. The dashboard can search nine dated primary-source articles and the AVeriTeC archive of published reviews. Each collection has its own attribution, purpose and evaluation. [Article training comparison](ARTICLE_EXPERIMENT.md) · [Passage training](PASSAGE_MODEL.md) · [Dated sources](SOURCE_ARTICLES.md) · [Published reviews](CLAIM_INDEX.md) · [Dashboard lookup check](CLAIM_LOOKUP_EVALUATION.md)
+
+The reference-document search draws from a small sample of the AVeriTeC training knowledge store. A separate study evaluates passage comparisons against VitaminC and later published news. [Candidate documents](CANDIDATE_DOCUMENTS.md) · [Verification evaluation](VERIFICATION_EVALUATION.md)

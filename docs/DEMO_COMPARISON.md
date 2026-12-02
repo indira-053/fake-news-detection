@@ -1,0 +1,16 @@
+# Last week’s demo and the major project
+
+| What a reviewer can ask | Last week’s FakeGuard demo | NewsCheck major project |
+| --- | --- | --- |
+| What can I submit? | Paste text or pick one of the examples in the HTML dashboard. | Paste text, open a public article URL, upload a text-based PDF, or type one claim. |
+| What did the browser actually run? | The supplied HTML scored words, capital letters and exclamation marks. A small random adjustment changed its displayed confidence. The folder also included a separate Flask prediction endpoint. | Streamlit runs the saved models and the evidence-search code on the laptop. The wording score is optional. |
+| What did we train ourselves? | The executed notebook converted article words to numbers with TF-IDF and trained a Passive Aggressive classifier on ISOT’s fake/real labels. | We trained a TF-IDF + logistic regression article classifier and a separate model on SciFact to rank passages worth reading. We also tested article models trained on multiple datasets. |
+| What other data did we try? | ISOT’s two English article files, `Fake.csv` and `True.csv`. | We tested adding Michigan and FA-KES articles, checked unfamiliar publishers on BuzzFeed–Webis, and tested whether small factual changes in VitaminC evidence change a model’s answer. Each dataset serves a different purpose. |
+| What does the result mean? | One fake/real result for the submitted text. | Select one statement. The dashboard shows a dated source, an archived assessment for matching wording, related material, or insufficient evidence. |
+| What sources can it search? | The browser used its sample phrases and keyword lists. | The local library includes 3,499 archived AVeriTeC reviews with 8,434 research references, 25 notes from nine recent publications, and nine historical candidate documents. Conflicting archived ratings are flagged. |
+| Can I inspect its evidence? | The demo displayed a label, confidence and recent examples. | Read the publisher’s excerpt beside the claim, open its original URL, inspect an archived review’s citations or fetch a passage from another public source. Project-written summaries are labelled separately. |
+| Can a model help read the source? | The classifier used the article’s wording. | An optional pretrained MiniLM model compares one selected passage with the claim on the CPU. It suggests support, contradiction, or an inconclusive result. The reviewer decides. |
+| Can I record a decision? | The HTML showed recent on-screen predictions. | Save a human decision, reasoning and cited passages on the laptop. Reopen it after restarting or export the records as JSON. |
+| How do we know how well it works? | The notebook tested a random 25% of the same collection. The dashboard displayed preset accuracy figures. | Compare same-source and different-publisher tests, unchanged and edited claims, missing evidence, and a later-news pilot. Measure how often a system answers and how often its cited answer is correct. |
+
+**A quick demo.** Check the distance of Bengaluru’s first operational Pink Line section. Read the original source, change the distance and compare again. Open **Review this claim and save a decision** to record which detail the source establishes. **Saved reviews** preserves the reasoning for the next reviewer.

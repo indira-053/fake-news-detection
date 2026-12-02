@@ -17,26 +17,27 @@ config:
     rankSpacing: 30
 ---
 flowchart TB
-    accTitle: NewsCheck article screening and claim evidence lookup
-    accDescr: Users preview an article from text, a public URL or a PDF, then select a sentence or type a claim. The app ranks candidate primary-source notes and can find related published reviews. The article wording classifier provides an optional screening signal.
-    input("Paste text, enter a URL<br/>or upload a PDF")
-    preview["Preview article text"]
+    accTitle: NewsCheck claim review
+    accDescr: An article or a typed statement leads to a claim, local source search, optional MiniLM passage comparison and a reviewer decision with saved citations. The article wording score is separate.
+    article("Paste or extract an article<br/>from a URL or PDF")
     typed("Type a claim")
-    claim["Check one statement"]
-    local["Rank candidate primary-source<br/>notes with the SciFact model"]
-    archive["Search reviewed wording<br/>in the AVeriTeC archive"]
-    notes("Read dated source notes<br/>and follow the original links")
-    reviews("Compare the archived claim<br/>and its published review")
-    model("Optional article<br/>wording score")
-    input --> preview
-    preview -->|Select a sentence| claim
-    typed --> claim
-    preview -.-> model
-    claim --> local --> notes
-    claim --> archive --> reviews
+    wording("Optional article<br/>wording score")
+    claim["Choose one statement"]
+    search["Find dated passages and<br/>previously reviewed claims"]
+    read["Read the cited wording<br/>and open its source"]
+    model["Optional MiniLM<br/>passage comparison"]
+    review["Reviewer selects an outcome<br/>and explains the evidence"]
+    save("Save the decision locally<br/>Export saved reviews as JSON")
+    article --> claim
+    article -.-> wording
+    typed --> claim --> search --> read
+    read --> review
+    search -->|No close match| review
+    read -.-> model -.-> review
+    review --> save
     classDef input fill:#eff2ee,stroke:#9aa8a0,color:#263a2e,stroke-width:1.3px
     classDef process fill:#ffffff,stroke:#75897d,color:#21372b,stroke-width:1.4px
     classDef output fill:#d7eee4,stroke:#27634e,color:#133f30,stroke-width:2px
-    class input,typed input
-    class preview,claim,local,archive process
-    class model,notes,reviews output
+    class article,typed input
+    class claim,search,read,model,review process
+    class wording,save output

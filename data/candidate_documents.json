@@ -1,0 +1,134 @@
+{
+  "source": "https://huggingface.co/chenxwh/AVeriTeC/blob/2ca9dee23a2a6fa64c5bd918e0cd28ed0aa09031/data_store/knowledge_store/train/train_0_999.zip",
+  "dataset": "AVeriTeC FEVER 7 training knowledge store",
+  "members": {
+    "127.json": {
+      "zip_header_offset": 2547215763,
+      "compressed_bytes": 10183811,
+      "uncompressed_bytes": 34186458,
+      "sha256": "bb3b82758b02c2f4b582fa3cd86b92202ef9bc7faaa7f8530c326832997bccd0"
+    },
+    "278.json": {
+      "zip_header_offset": 6145120476,
+      "compressed_bytes": 9009537,
+      "uncompressed_bytes": 26286664,
+      "sha256": "af6a6560eb1f47a2d8e2ac5aa69a51cd7d57455cd1afda63764ab275fc9c5e1b"
+    },
+    "530.json": {
+      "zip_header_offset": 11313807168,
+      "compressed_bytes": 3574819,
+      "uncompressed_bytes": 10604299,
+      "sha256": "e9bf47d2eff8ee68ee021c2cc5cc2b7636e70e72d07e509ea2a97a2cc7fa0d8a"
+    }
+  },
+  "documents": [
+    {
+      "title": "Rail freight and emergency food transport",
+      "publisher": "Invest India",
+      "published": "2020-05-05",
+      "url": "https://www.investindia.gov.in/siru/indian-railways-vs-covid-19-case-study",
+      "passage": "Indian Railways is plying ‘Annapoorna’ trains, a combination of two foodgrain loaded trains for timely transportation of essential goods.",
+      "provenance": "AVeriTeC training candidates · 127.json, record 228",
+      "member": "127.json",
+      "record_index": 227,
+      "segment_index": 26,
+      "search_type": "gpt_question"
+    },
+    {
+      "title": "First electric train in India",
+      "publisher": "Invest India",
+      "published": "2019-07-05",
+      "url": "https://www.investindia.gov.in/team-india-blogs/interesting-facts-about-indian-railways",
+      "passage": "The first electric train in India ran on 3 February 1925, between Bombay Victoria Terminal and Kurla Harbour.",
+      "provenance": "AVeriTeC training candidates · 127.json, record 362",
+      "member": "127.json",
+      "record_index": 361,
+      "segment_index": 12,
+      "search_type": "background_questions"
+    },
+    {
+      "title": "Passenger amenities at Indian railway stations",
+      "publisher": "Ministry of Railways, Government of India",
+      "published": "2018-03-14",
+      "url": "https://pib.gov.in/newsite/PrintRelease.aspx?relid=177442",
+      "passage": "Battery Operated Vehicles for carrying passengers before/after the train journey, especially senior citizens and persons with disabilities.",
+      "provenance": "AVeriTeC training candidates · 127.json, record 385",
+      "member": "127.json",
+      "record_index": 384,
+      "segment_index": 5,
+      "search_type": "background_questions"
+    },
+    {
+      "title": "The Messier 10 globular cluster",
+      "publisher": "NASA",
+      "published": "2017-10-19",
+      "url": "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-10/",
+      "passage": "Discovered by Charles Messier in 1764, M10 is a globular cluster located in the constellation Ophiuchus.",
+      "provenance": "AVeriTeC training candidates · 278.json, record 323",
+      "member": "278.json",
+      "record_index": 322,
+      "segment_index": 1,
+      "search_type": "background"
+    },
+    {
+      "title": "Frozen materials in the Kuiper Belt",
+      "publisher": "NASA",
+      "published": "2017-11-14",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/facts/",
+      "passage": "In addition to rock and water ice, objects in the Kuiper Belt also contain a variety of other frozen compounds like ammonia and methane.",
+      "provenance": "AVeriTeC training candidates · 278.json, record 326",
+      "member": "278.json",
+      "record_index": 325,
+      "segment_index": 2,
+      "search_type": "background"
+    },
+    {
+      "title": "An eruption in the Ophiuchus galaxy cluster",
+      "publisher": "NASA",
+      "published": "2020-02-27",
+      "url": "https://www.nasa.gov/image-article/ophiuchus-galaxy-cluster/",
+      "passage": "This extremely powerful eruption occurred in the Ophiuchus galaxy cluster, which is located about 390 million light years from Earth.",
+      "provenance": "AVeriTeC training candidates · 278.json, record 356",
+      "member": "278.json",
+      "record_index": 355,
+      "segment_index": 1,
+      "search_type": "background_questions"
+    },
+    {
+      "title": "NASCAR's statement about flags at its events",
+      "publisher": "ESPN",
+      "published": "2020-06-10",
+      "url": "https://www.espn.com/racing/nascar/story/_/id/29293767/nascar-bans-confederate-flags-racetracks",
+      "passage": "The display of the Confederate flag will be prohibited from all NASCAR events and properties.",
+      "provenance": "AVeriTeC training candidates · 530.json, record 4",
+      "member": "530.json",
+      "record_index": 3,
+      "segment_index": 3,
+      "search_type": "question"
+    },
+    {
+      "title": "Drive to End Hunger sponsorship of Kasey Kahne",
+      "publisher": "Hendrick Motorsports",
+      "published": "2016-04-20",
+      "url": "https://www.hendrickmotorsports.com/news/articles/65145/drive-to-end-hunger-extends-relationship-joins-forces-with-kahne",
+      "passage": "In 2016, the groundbreaking cause awareness effort will become a primary sponsor of the No. 5 Chevrolet SS team of driver Kasey Kahne.",
+      "provenance": "AVeriTeC training candidates · 530.json, record 404",
+      "member": "530.json",
+      "record_index": 403,
+      "segment_index": 1,
+      "search_type": "background_questions"
+    },
+    {
+      "title": "Bowman and the No. 88 Chevrolet Camaro",
+      "publisher": "Hendrick Motorsports",
+      "published": "2018-01-30",
+      "url": "https://www.hendrickmotorsports.com/news/articles/88343/valvoline-extends-partnership-becomes-a-primary-sponsor-of-bowman",
+      "passage": "Bowman will drive the No. 88 Chevrolet Camaro ZL1 in the Cup Series beginning in 2018.",
+      "provenance": "AVeriTeC training candidates · 530.json, record 594",
+      "member": "530.json",
+      "record_index": 593,
+      "segment_index": 14,
+      "search_type": "same_entity_questions"
+    }
+  ]
+}

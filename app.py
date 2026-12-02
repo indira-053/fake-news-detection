@@ -9,6 +9,8 @@ from newscheck.ingest import extract_pdf, extract_url
 from newscheck.model import classify
 from newscheck.evidence import search_reviews
 from newscheck.sources import article_sentences, find_source_notes
+from newscheck.candidates import find_candidates
+from newscheck.review_ui import quotation, review_log, review_panel, source_link
 
 
 ROOT = Path(__file__).resolve().parent
@@ -194,7 +196,7 @@ def article_screen():
             if sentences:
                 selected = st.selectbox("Statement to check", sentences, key="screened_statement",
                                         help="Results apply only to the selected statement.")
-                show_claim_evidence(selected)
+                show_claim_evidence(selected, "article")
             else:
                 st.info("Open Check a claim to enter a single statement in your own words.")
             previous = st.session_state.get("screening")
@@ -205,14 +207,7 @@ def article_screen():
     return text
 
 
-def source_link(label, url):
-    st.markdown(
-        f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">'
-        f'{escape(label)} ↗</a>', unsafe_allow_html=True,
-    )
-
-
-def show_claim_evidence(query):
+def show_claim_evidence(query, scope):
     warnings = []
     try:
         notes = find_source_notes(query)
@@ -224,22 +219,30 @@ def show_claim_evidence(query):
     except (OSError, ValueError, RuntimeError):
         reviews = []
         warnings.append("The published review archive is unavailable.")
+    try:
+        candidates = find_candidates(query)
+    except (OSError, ValueError, RuntimeError):
+        candidates = []
+        warnings.append("The reference document collection is unavailable.")
     for warning in warnings:
         st.warning(warning)
 
     exact_reviews = [r for r in reviews if r["match"] == "same wording"]
-    if exact_reviews:
+    if any(r.get("ratings_disagree") for r in exact_reviews):
+        status = "Archived assessments differ"
+        detail = "Reviewers recorded different assessments for this wording. Read their sources and check the context."
+    elif exact_reviews:
         status = "Published review of this wording"
         detail = "Check the original claim, context and date before applying the archived assessment."
     elif any(n["exact"] for n in notes):
         status = "Matches a dated source note"
         detail = "The statement matches a project-written summary. Open the original document to read it in context."
-    elif notes or reviews:
+    elif notes or reviews or candidates:
         status = "Related sources found"
         detail = "This statement is unverified. Compare the people, dates, numbers and meaning with the sources below."
     elif warnings:
         status = "Evidence search incomplete"
-        detail = "Try the search again when both collections are available."
+        detail = "Try again when all evidence collections are available."
     else:
         status = "Insufficient evidence"
         detail = "These local collections returned no close match. This statement remains unresolved."
@@ -248,13 +251,20 @@ def show_claim_evidence(query):
         f'<p class="result-status">Claim evidence</p><h3>{status}</h3><p>{detail}</p></section>',
         unsafe_allow_html=True,
     )
+    citations = []
     for note in notes:
         article = note["article"]
         with st.container(border=True):
             st.caption(f'Primary source · {article["publisher"]} · {article["published"]}')
             st.write(f'**{article["title"]}**')
-            st.write(note["passage"])
             st.caption("Project summary of the linked document")
+            st.write(note["passage"])
+            if note.get("quote"):
+                st.caption("Excerpt from the publisher")
+                quotation(note["quote"])
+                citations.append({"url": article["url"], "publisher": article["publisher"],
+                                  "published": article["published"], "text": note["quote"],
+                                  "origin": "Primary-source excerpt"})
             source_link("Read original source", article["url"])
 
     for review in reviews:
@@ -271,6 +281,16 @@ def show_claim_evidence(query):
                 with st.expander("Sources cited for the archived claim"):
                     for link in links:
                         source_link(f'{link["question"]} · {link["publisher"]}', link["url"])
+    if candidates:
+        with st.expander("Passages from the AVeriTeC document collection", expanded=not (notes or reviews)):
+            for item in candidates:
+                st.caption(f'{item["publisher"]} · {item["published"] or "Publication date unavailable"}')
+                quotation(item["passage"])
+                source_link(item["title"], item["url"])
+                citations.append({"url": item["url"], "publisher": item["publisher"],
+                                  "published": item["published"], "text": item["passage"],
+                                  "origin": "AVeriTeC candidate document"})
+    review_panel(query, citations, scope)
 
 
 def copy_sentence():
@@ -291,7 +311,7 @@ def published_checks(article_text):
     if st.button("Find evidence", type="primary", disabled=not query):
         st.session_state["requested_claim"] = query
     if query and st.session_state.get("requested_claim") == query:
-        show_claim_evidence(query)
+        show_claim_evidence(query, "claim")
 
 
 def read_report(name):
@@ -343,7 +363,7 @@ def evidence_evaluation():
         with st.expander("How did the dashboard handle news claims?"):
             groups = diagnostic["counts"]
             st.write("We wrote queries about nine dated articles, changed details in those queries, "
-                     "and asked about details absent from the notes. Each query ran through both local collections.")
+                     "and asked about details absent from the notes. Each query ran through the local evidence collections.")
             metrics_table(["Query type", "Queries", "Exact wording", "Related only", "No leads"], [
                 [label, groups[key]["queries"], groups[key]["exact_wording"], groups[key]["related_only"],
                  groups[key]["no_leads"]]
@@ -374,16 +394,41 @@ def extension_evaluation():
                "Performance varies across publishers and topics. The original classifier remains an optional wording experiment.")
 
 
+def verification_evaluation():
+    report = read_report("verification_metrics.json")
+    if not report:
+        st.info("The passage verification report is unavailable.")
+        return
+    subheading("Can the model read the evidence correctly?")
+    vitamin = report["vitaminc"]
+    st.write("For each VitaminC claim, the model saw one passage that supported it and another that contradicted it. "
+             "Both answers had to be right to pass a pair.")
+    figures([("Pairs tested", str(vitamin["pairs"])),
+             ("Both answers correct", str(vitamin["both_correct"])),
+             ("Same answer to both", str(vitamin["same_output"]))])
+    local = report["later_news"]
+    subheading("Checking later news from other publishers")
+    st.write("This team-designed pilot retrieves a passage from a fixed library, then applies the optional comparison model. "
+             "A cited answer counts as correct only when the decision and the source match the expected evidence.")
+    figures([("Claims tested", str(local["total"])),
+             ("Firm answers issued", str(local["decisive"])),
+             ("Correct with citation", str(local["correct_with_citation"]))])
+    st.caption(f'Coverage was {percent(local["coverage"])}. Agreement among issued answers with the expected citation was '
+               f'{percent(local["cited_precision"])}. A blind review by independent readers is a separate evaluation.')
+
+
 def evaluation():
     heading("Model evaluation", "Inspect the article classifiers and the separate model that ranks evidence passages.")
     test_set = st.radio(
-        "Evaluation set", ["Independent articles", "Held-out training-source articles", "Added training data", "Evidence ranking"],
+        "Evaluation set", ["Independent articles", "Held-out training-source articles", "Added training data", "Evidence ranking", "Passage verification"],
         horizontal=True, label_visibility="collapsed", key="evaluation_set",
     )
     if test_set == "Evidence ranking":
         return evidence_evaluation()
     if test_set == "Added training data":
         return extension_evaluation()
+    if test_set == "Passage verification":
+        return verification_evaluation()
     independent = test_set == "Independent articles"
     report = read_report("external_metrics.json" if independent else "metrics.json")
     if report is None:
@@ -486,11 +531,15 @@ def architecture():
 | Train the passage ranker | Use annotated SciFact evidence sentences to learn which lexical features help rank passages. | Saved relevance weights and a development-set comparison |
 | Choose a statement | Paste text, extract a public URL or digital PDF, and select a sentence. A claim can also be entered directly. | One claim with a defined scope |
 | Retrieve evidence | Rank relevant project-written primary-source notes and search reviewed wording in AVeriTeC. | Dated notes, original documents, reviews and their research links |
-| Interpret the result | Distinguish exact wording, related leads and insufficient evidence. Open the original document and compare the details. | A traceable statement-level result and a separate optional article wording score |
+| Inspect a passage | Read an excerpt from the publisher, a candidate reference document, or a public source URL. Optionally compare the selected passage with the claim using a pretrained MiniLM model. | A cited passage and an optional reading suggestion |
+| Record a decision | Review the source and record the passages and details that justify the decision. | A saved local decision that can be exported |
 """
     )
     st.caption("The screening label describes patterns in the article’s wording. A published fact-check "
                "provides evidence for the specific claim its author examined.")
+    with st.expander("Compare last week’s demo with the major project"):
+        comparison = (ROOT / "docs" / "DEMO_COMPARISON.md").read_text(encoding="utf-8")
+        st.markdown(comparison.partition("\n")[2])
 
 
 st.markdown(
@@ -498,13 +547,16 @@ st.markdown(
     '<span class="newsscope">English articles · Local model</span></header>',
     unsafe_allow_html=True,
 )
-screen_tab, reviews_tab, evaluation_tab, architecture_tab = st.tabs(
-    ["Screen article", "Check a claim", "Evaluation", "How it works"]
+screen_tab, reviews_tab, saved_tab, evaluation_tab, architecture_tab = st.tabs(
+    ["Screen article", "Check a claim", "Saved reviews", "Evaluation", "How it works"]
 )
 with screen_tab:
     article_text = article_screen()
 with reviews_tab:
     published_checks(article_text)
+with saved_tab:
+    heading("Saved reviews", "Decisions recorded on this computer, with the reasoning and cited passages.")
+    review_log()
 with evaluation_tab:
     evaluation()
 with architecture_tab:

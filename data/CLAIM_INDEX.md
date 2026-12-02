@@ -10,6 +10,8 @@ For similar wording, the dashboard links to the review and withholds the archive
 
 ## Source, attribution and reuse
 
+Thirteen normalized claim wordings in this snapshot have more than one recorded assessment. For an exact match, NewsCheck flags the disagreement and shows different assessments first, with links to their individual reviews. A human can check whether dates, context or underlying evidence explain the difference.
+
 Michael Schlichtkrull, Zhijiang Guo and Andreas Vlachos published *AVeriTeC: A Dataset for Real-world Claim Verification with Evidence from the Web* at NeurIPS 2023. The authors released the data under Creative Commons Attribution–NonCommercial 4.0 International. NewsCheck distributes an adapted metadata subset for educational, noncommercial use. Preserve the attribution, licence and modification notice when redistributing the subset. Linked publisher content has its own terms. [Dataset and authors](https://fever.ai/dataset/averitec.html) · [Paper](https://openreview.net/forum?id=fKzSz0oyaI) · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)
 
 The index retains claim wording, AVeriTeC annotation, estimated claim date, fact-check URL and eligible question–source pairs. The build script derives publisher domains from the URLs, including recognized web-archive links. It drops incomplete review records, duplicate claim/URL/label combinations and repeated question/URL pairs within a review. A research link records the source associated with an archived question. The dashboard does not revalidate those pages or infer their meaning at query time.

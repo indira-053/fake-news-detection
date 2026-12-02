@@ -11,7 +11,12 @@
         "Bengaluru’s first operational Pink Line section covers 7.5 km from Kalena Agrahara to Tavarekere.",
         "Six stations along Bannerghatta Road serve the elevated part of Bengaluru’s Pink Line inaugurated on 13 November 2026.",
         "JICA described the full planned Pink Line as a 21.26 km route that includes a 13.76 km underground section extending to Nagawara."
-      ]
+      ],
+      "excerpt": {
+        "text": "The 7.5 km stretch between Kalena Agrahara and Tavarekere is the first operational section of the Namma Metro Pink Line",
+        "passage_index": 0,
+        "checked": "2026-12-02"
+      }
     },
     {
       "id": "turin-atp-finals",
@@ -24,7 +29,12 @@
         "Carlos Alcaraz defeated Alexander Zverev in Turin to win his first ATP Finals singles title.",
         "Alcaraz won the 2026 Turin final in straight sets, taking the first 6–2 and the second 7–6.",
         "The 2026 ATP Finals victory brought Carlos Alcaraz to six singles titles that season and 30 in his career."
-      ]
+      ],
+      "excerpt": {
+        "text": "Carlos Alcaraz captured his first Nitto ATP Finals title on Sunday in Turin, where he overcame World No. 1 Alexander Zverev",
+        "passage_index": 0,
+        "checked": "2026-12-02"
+      }
     },
     {
       "id": "booker-prize-2026",
@@ -37,7 +47,12 @@
         "The 2026 Booker Prize went to British writer M. John Harrison for his novel The End of Everything.",
         "The End of Everything was one of six shortlisted books considered for the 2026 Booker Prize.",
         "Harrison’s novel The End of Everything follows Phillip Tennent and his elderly aunt Marnie on the coast of southern England after a catastrophe."
-      ]
+      ],
+      "excerpt": {
+        "text": "agreeing unanimously to award the 2026 prize to The End of Everything by M. John Harrison.",
+        "passage_index": 0,
+        "checked": "2026-12-02"
+      }
     },
     {
       "id": "europa-clipper-earth-flyby",
@@ -50,7 +65,12 @@
         "On 25 November 2026 NASA said Europa Clipper was due to fly past Earth on 3 December 2026 for a gravity assist.",
         "NASA predicted that Europa Clipper would pass about 3,140 to 3,450 km above Earth at its closest approach west of Africa in December 2026.",
         "Europa Clipper passed about 884 km above Mars in March 2025, using the planet’s gravity to change the spacecraft’s trajectory."
-      ]
+      ],
+      "excerpt": {
+        "text": "NASA’s Europa Clipper is flying by Earth Dec. 3, 2026",
+        "passage_index": 0,
+        "checked": "2026-12-02"
+      }
     },
     {
       "id": "wmo-climate-cop31",
@@ -63,7 +83,12 @@
         "WMO estimated that the global mean surface temperature for January through September 2026 was about 1.47 °C above the 1850–1900 average.",
         "WMO issued its November 2026 climate update as COP31 opened in Antalya, Türkiye.",
         "In its COP31 update WMO reported the highest global mean sea level in the satellite record dating back to 1993."
-      ]
+      ],
+      "excerpt": {
+        "text": "The global average surface temperature from January to September was about 1.47 °C above the 1850–1900 pre-industrial average.",
+        "passage_index": 0,
+        "checked": "2026-12-02"
+      }
     },
     {
       "id": "bengaluru-mumbai-sleeper",
@@ -75,7 +100,12 @@
       "passages": [
         "Indian Railways Minister Ashwini Vaishnaw flagged off the Bengaluru–Mumbai Vande Bharat Sleeper Express on 1 November 2026.",
         "The Ministry of Railways named the termini of the Bengaluru–Mumbai sleeper service as SMVT Bengaluru and Chhatrapati Shivaji Maharaj Terminus in Mumbai."
-      ]
+      ],
+      "excerpt": {
+        "text": "Union Minister for Railways Shri Ashwini Vaishnaw today flagged off the SMVT Bengaluru-Chhatrapati Shivaji Maharaj Terminus (CSMT), Mumbai Vande Bharat Sleeper Express",
+        "passage_index": 0,
+        "checked": "2026-12-02"
+      }
     },
     {
       "id": "mexico-textile-atlas",
@@ -88,7 +118,12 @@
         "Artisans worked with Mexico’s Ministry of Culture and UNESCO to present the Textile Art Atlas at Los Pinos in Mexico City.",
         "More than 500 artisans from 205 municipalities across 29 Mexican states took part in the 2025 consultations for the textile atlas.",
         "By November 2026 the team behind Mexico’s Textile Art Atlas had identified 144 techniques from more than 630 contributions."
-      ]
+      ],
+      "excerpt": {
+        "text": "During the sessions, more than 500 artisans from 29 states and 205 municipalities across the country digitally recorded the techniques they use or know.",
+        "passage_index": 1,
+        "checked": "2026-12-02"
+      }
     },
     {
       "id": "python-315-release",
@@ -101,7 +136,12 @@
         "The Python release team announced the final version of Python 3.15.0 on 9 October 2026.",
         "The Python release team counted 1,012 contributors and 5,643 commits between Python 3.14 and the 3.15.0 release.",
         "Python 3.15 introduced the built-in frozendict type described in PEP 814."
-      ]
+      ],
+      "excerpt": {
+        "text": "Add frozendict built-in type",
+        "passage_index": 2,
+        "checked": "2026-12-02"
+      }
     },
     {
       "id": "mysuru-led-planetarium",
@@ -113,7 +153,12 @@
       "passages": [
         "On 13 November 2026 Narendra Modi inaugurated the COSMOS planetarium in Mysuru, which his office described as India’s first planetarium with an LED dome.",
         "At the Mysuru planetarium inauguration, Modi recognized the Indian Institute of Astrophysics and the University of Mysore for their roles in building the facility."
-      ]
+      ],
+      "excerpt": {
+        "text": "Prime Minister Shri Narendra Modi today inaugurated the COSMOS-Mysuru Planetarium, India’s first LED dome planetarium, in Mysuru, Karnataka.",
+        "passage_index": 0,
+        "checked": "2026-12-02"
+      }
     }
   ]
 }
